@@ -179,13 +179,18 @@ export default function AboutPage() {
                 animated={true}
                 className="shadow-xl hover:scale-105 transition-transform duration-300"
               >
-                <div className="p-4 sm:p-5 3xl:p-8 flex items-center justify-center">
+                <a
+                  href="https://www.msruas.ac.in/school/faculty-of-management-and-commerce"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 sm:p-5 3xl:p-8 flex items-center justify-center cursor-pointer"
+                >
                   <img
                     src="/fmc-logo-white.png"
                     alt="Faculty of Management and Commerce - RUAS"
                     className="h-12 sm:h-16 3xl:h-20 w-auto object-contain"
                   />
-                </div>
+                </a>
               </BorderGlow>
             </div>
 

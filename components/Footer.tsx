@@ -212,13 +212,18 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="bg-white/95 px-4 py-2 rounded-2xl border border-white/20 shadow-md inline-flex items-center justify-center hover:scale-105 transition-transform duration-300">
+          <a
+            href="https://www.msruas.ac.in/school/faculty-of-management-and-commerce"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white/95 px-4 py-2 rounded-2xl border border-white/20 shadow-md inline-flex items-center justify-center hover:scale-105 transition-transform duration-300"
+          >
             <img
               src="/fmc-logo-white.png"
               alt="Faculty of Management and Commerce - M. S. Ramaiah University of Applied Sciences"
               className="h-8 sm:h-9 w-auto object-contain"
             />
-          </div>
+          </a>
         </div>
 
         {/* Bottom Banner */}
