@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { LEADSEvent, LEADSEventEdition } from "@/lib/events-data";
 import { generateNumberedPlaceholderSvg } from "@/lib/placeholders";
 import {
@@ -22,6 +22,7 @@ import {
   Camera,
   Award,
   ArrowRight,
+  ArrowUp,
 } from "lucide-react";
 
 interface EventModalProps {
@@ -31,22 +32,27 @@ interface EventModalProps {
 
 export default function EventModal({ event, onClose }: EventModalProps) {
   const [selectedEditionIndex, setSelectedEditionIndex] = useState<number>(0);
+  const [showTop, setShowTop] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setSelectedEditionIndex(0);
+    setShowTop(false);
+    scrollRef.current?.scrollTo({ top: 0 });
   }, [event]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const prevOverflow = document.body.style.overflow;
     if (event) {
       window.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = prevOverflow;
     };
   }, [event, onClose]);
 
@@ -66,22 +72,34 @@ export default function EventModal({ event, onClose }: EventModalProps) {
   });
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 md:p-10 overflow-y-auto bg-black/80 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto bg-[#180A30] text-white rounded-3xl border border-white/20 shadow-[0_25px_80px_-15px_rgba(0,0,0,0.9)] p-6 sm:p-10 space-y-10 custom-scrollbar">
-        {/* Close Button */}
+    <div
+      className="fixed inset-0 z-[10000] flex items-center justify-center p-2 sm:p-6 md:p-8 bg-black/80 backdrop-blur-xl"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-6xl max-h-[94dvh] sm:max-h-[92dvh] flex flex-col bg-[#180A30] text-white rounded-2xl sm:rounded-3xl border border-white/20 shadow-[0_25px_80px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+        {/* Close Button (fixed over the scrolling body so it never scrolls away) */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-white/10 hover:bg-[#DE3F11] text-white transition-all duration-200 border border-white/20 cursor-pointer shadow-lg"
+          className="absolute top-3 right-3 sm:top-5 sm:right-5 z-30 p-2.5 rounded-full bg-black/50 hover:bg-[#DE3F11] text-white transition-all duration-200 border border-white/20 cursor-pointer shadow-lg"
           title="Close Modal"
+          aria-label="Close"
         >
           <X className="w-5 h-5" />
         </button>
 
+        <div
+          ref={scrollRef}
+          onScroll={(e) => setShowTop(e.currentTarget.scrollTop > 300)}
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-4 sm:p-8 lg:p-10 space-y-8 sm:space-y-10 custom-scrollbar"
+        >
+
         {/* HEADER HERO BANNER */}
-        <div className="relative pt-4 border-b border-white/15 pb-8">
+        <div className="relative pt-8 sm:pt-4 border-b border-white/15 pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Column: Title & Overview */}
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 space-y-4 min-w-0 sm:pr-12 lg:pr-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#9C1256]/30 text-white border border-[#DE3F11]/40">
                   {event.category}
@@ -91,7 +109,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight break-words">
                 {event.name}
               </h1>
 
@@ -104,14 +122,14 @@ export default function EventModal({ event, onClose }: EventModalProps) {
               </p>
 
               {/* Event Metadata Strip (Prominent Cards) */}
-              <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
+              <div className="pt-3 grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
                 <div className="flex items-center space-x-3 bg-white/10 p-3 rounded-2xl border border-white/20 shadow-xs">
                   <div className="w-8 h-8 rounded-xl bg-[#DE3F11] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <Calendar className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase font-extrabold tracking-wider text-white/50">Date & Schedule</div>
-                    <div className="font-extrabold text-white text-xs sm:text-sm truncate">{event.date}</div>
+                    <div className="font-extrabold text-white text-xs sm:text-sm break-words">{event.date}</div>
                   </div>
                 </div>
 
@@ -121,7 +139,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase font-extrabold tracking-wider text-white/50">Venue / Location</div>
-                    <div className="font-extrabold text-white text-xs sm:text-sm truncate">{event.location}</div>
+                    <div className="font-extrabold text-white text-xs sm:text-sm break-words">{event.location}</div>
                   </div>
                 </div>
 
@@ -131,7 +149,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase font-extrabold tracking-wider text-yellow-300">Reach & Scale</div>
-                    <div className="font-black text-white text-xs sm:text-sm truncate">{event.attendees}</div>
+                    <div className="font-black text-white text-xs sm:text-sm break-words">{event.attendees}</div>
                   </div>
                 </div>
               </div>
@@ -172,7 +190,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                     onClick={() => setSelectedEditionIndex(idx)}
                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                       selectedEditionIndex === idx
-                        ? "bg-gradient-to-r from-[#9C1256] to-[#DE3F11] text-white shadow-lg scale-105"
+                        ? "bg-gradient-to-r from-[#9C1256] to-[#DE3F11] text-white shadow-lg"
                         : "glass-panel text-white/80 border border-white/10 hover:border-white/30"
                     }`}
                   >
@@ -194,10 +212,10 @@ export default function EventModal({ event, onClose }: EventModalProps) {
             });
 
             return (
-              <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/20 shadow-2xl space-y-8 animate-in fade-in duration-300">
+              <div className="glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-white/20 shadow-2xl space-y-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                   {/* Left: Edition Photograph & Snapshot */}
-                  <div className="lg:col-span-5 space-y-4 flex flex-col items-center">
+                  <div className="lg:col-span-5 space-y-4 flex flex-col items-center min-w-0">
                     <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-xl w-full aspect-[16/9] bg-[#180A30]">
                       <img
                         src={currentEdition.photo}
@@ -221,13 +239,13 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                     <div className="p-4 rounded-2xl bg-[#241147]/80 border border-white/10 space-y-2 w-full">
                       <div className="flex items-center space-x-2 text-xs text-white/80">
                         <MapPin className="w-4 h-4 text-[#9C1256] shrink-0" />
-                        <span className="truncate">{currentEdition.location}</span>
+                        <span className="break-words min-w-0">{currentEdition.location}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Right: Detailed Session Content */}
-                  <div className="lg:col-span-7 space-y-6">
+                  <div className="lg:col-span-7 space-y-6 min-w-0">
                     <div>
                       <div className="text-xs font-bold text-[#DE3F11] uppercase tracking-wider">
                         Edition Focus & Objectives
@@ -303,7 +321,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
 
           {/* All Editions Overview Grid if multiple */}
           {event.editions && event.editions.length > 1 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 pt-4">
               {event.editions.map((ed, idx) => {
                 const edPhId = ed.placeholderId || mainPhId + idx + 1;
                 const edFallback = generateNumberedPlaceholderSvg({
@@ -319,7 +337,7 @@ export default function EventModal({ event, onClose }: EventModalProps) {
                     onClick={() => setSelectedEditionIndex(idx)}
                     className={`cursor-pointer rounded-3xl p-5 border transition-all duration-300 relative ${
                       selectedEditionIndex === idx
-                        ? "bg-[#361C6A] border-[#DE3F11] shadow-xl scale-[1.02]"
+                        ? "bg-[#361C6A] border-[#DE3F11] shadow-xl"
                         : "glass-panel border-white/10 hover:border-white/30"
                     }`}
                   >
@@ -352,6 +370,20 @@ export default function EventModal({ event, onClose }: EventModalProps) {
             </div>
           )}
         </section>
+        </div>
+
+        {/* Go to top (inside modal) */}
+        <button
+          type="button"
+          onClick={() => scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Go to top"
+          title="Go to top"
+          className={`absolute bottom-4 right-4 z-30 p-3 rounded-full bg-gradient-to-br from-[#9C1256] to-[#DE3F11] text-white shadow-xl border border-white/20 transition-all duration-300 cursor-pointer ${
+            showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+          }`}
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );

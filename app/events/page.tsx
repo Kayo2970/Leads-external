@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import EventModal from "@/components/EventModal";
 import CatalystSeriesModal from "@/components/CatalystSeriesModal";
 import AnimatedContent from "@/components/AnimatedContent";
+import ScrollToTop from "@/components/ScrollToTop";
 import { generateNumberedPlaceholderSvg } from "@/lib/placeholders";
 import { EVENTS_DATA, LEADSEvent } from "@/lib/events-data";
 import {
@@ -561,6 +562,8 @@ function EventsContent() {
           })}
         </div>
       </section>
+
+      <ScrollToTop />
     </div>
   );
 }

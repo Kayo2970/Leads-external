@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { LEADSEvent, EVENTS_DATA } from "@/lib/events-data";
 import { generateNumberedPlaceholderSvg } from "@/lib/placeholders";
 import {
@@ -15,6 +15,7 @@ import {
   ArrowRight,
   UserCheck,
   Award,
+  ArrowUp,
 } from "lucide-react";
 
 interface CatalystSeriesModalProps {
@@ -34,6 +35,8 @@ export default function CatalystSeriesModal({
 
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showTop, setShowTop] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selectedEditionId) {
@@ -47,13 +50,14 @@ export default function CatalystSeriesModal({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const prevOverflow = document.body.style.overflow;
     if (isOpen) {
       window.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = prevOverflow;
     };
   }, [isOpen, onClose]);
 
@@ -76,8 +80,8 @@ export default function CatalystSeriesModal({
   });
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto bg-black/85 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-6xl max-h-[92vh] flex flex-col bg-[#180A30] text-white rounded-3xl border border-white/20 shadow-[0_25px_80px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-2 sm:p-6 md:p-8 bg-black/85 backdrop-blur-xl">
+      <div className="relative w-full max-w-6xl max-h-[94dvh] sm:max-h-[92dvh] flex flex-col bg-[#180A30] text-white rounded-3xl border border-white/20 shadow-[0_25px_80px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
         {/* MODAL HEADER */}
         <div className="p-6 sm:p-8 bg-gradient-to-r from-[#361C6A] via-[#241147] to-[#9C1256]/40 border-b border-white/15 relative shrink-0">
           <button
@@ -157,7 +161,7 @@ export default function CatalystSeriesModal({
         </div>
 
         {/* MODAL BODY SCROLLABLE CONTAINER */}
-        <div className="p-6 sm:p-8 overflow-y-auto flex-1 space-y-8 bg-[#120726] custom-scrollbar">
+        <div ref={bodyRef} onScroll={(e) => setShowTop(e.currentTarget.scrollTop > 300)} className="p-4 sm:p-8 overflow-y-auto overflow-x-hidden overscroll-contain flex-1 min-h-0 space-y-8 bg-[#120726] custom-scrollbar">
           {filteredEvents.length === 0 ? (
             <div className="text-center py-16 text-white/60">
               <Zap className="w-12 h-12 mx-auto text-[#DE3F11] opacity-40 mb-3" />
@@ -300,6 +304,18 @@ export default function CatalystSeriesModal({
             })
           )}
         </div>
+
+        <button
+          type="button"
+          onClick={() => bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Go to top"
+          title="Go to top"
+          className={`absolute bottom-20 right-4 z-30 p-3 rounded-full bg-gradient-to-br from-[#9C1256] to-[#DE3F11] text-white shadow-xl border border-white/20 transition-all duration-300 cursor-pointer ${
+            showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+          }`}
+        >
+          <ArrowUp className="w-5 h-5" />
+        </button>
 
         {/* MODAL FOOTER */}
         <div className="p-4 sm:p-5 bg-[#180A30] border-t border-white/15 flex items-center justify-between shrink-0 text-xs text-white/70">
