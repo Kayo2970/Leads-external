@@ -477,9 +477,12 @@ function ProgramsContent() {
                                   <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-purple-100 text-[#9C1256] border border-purple-200">
                                     {program.badge}
                                   </span>
-                                  <span className="text-xs font-bold text-slate-500">
-                                    {program.category}
-                                  </span>
+                                  {program.id !== "vanguard-program" &&
+                                    program.id !== "energy-refresher-program" && (
+                                      <span className="text-xs font-bold text-slate-500">
+                                        {program.category}
+                                      </span>
+                                    )}
                                 </div>
 
                                 <h3 className="text-xl sm:text-3xl font-extrabold text-[#1E0C3D] leading-tight">

@@ -75,9 +75,12 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
             {/* Left: Metadata & Overview */}
             <div className={`${program.photo ? "lg:col-span-7" : "lg:col-span-12"} space-y-4 min-w-0 sm:pr-12 lg:pr-0`}>
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#9C1256]/40 text-white border border-[#DE3F11]/50 shadow-sm">
-                  {program.category}
-                </span>
+                {program.id !== "vanguard-program" &&
+                  program.id !== "energy-refresher-program" && (
+                    <span className="text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#9C1256]/40 text-white border border-[#DE3F11]/50 shadow-sm">
+                      {program.category}
+                    </span>
+                  )}
                 <span className="text-xs font-bold text-amber-300 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30">
                   {program.badge}
                 </span>
