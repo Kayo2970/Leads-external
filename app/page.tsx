@@ -23,7 +23,7 @@ export default function Home() {
 
       {/* SECTION 1 [PURPLE]: OPENING HERO WITH LOGO OUTLINE SCROLLEXPAND & SOFTAURORA */}
       <LogoScrollExpand
-        logoSrc="/leads-white-logo.png"
+        logoSrc="/leads-white-logo.webp"
         maskSrc="/leads-mask.svg"
         scrollDistance={0.8}
         holdDistance={0.15}

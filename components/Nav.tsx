@@ -24,7 +24,7 @@ const MOBILE_NAV_CARDS: CardNavItem[] = [
     links: [
       { label: "Home", href: "/", ariaLabel: "Home Page" },
       { label: "All Events Directory", href: "/events", ariaLabel: "All Events Directory" },
-      { label: "Catalyst Talk Series (3.0 – 8.0)", href: "/events?category=Catalyst%20Leadership%20Talk%20Series", ariaLabel: "Catalyst Talk Series" },
+      { label: "Catalyst Talk Series (3.0 – 13.0)", href: "/events?category=Catalyst%20Leadership%20Talk%20Series", ariaLabel: "Catalyst Talk Series" },
       { label: "Expert & Fireside Talks", href: "/events?category=Expert%20Talks", ariaLabel: "Expert Talks" },
     ],
   },
@@ -123,7 +123,7 @@ export default function Nav() {
             {/* Logo & Identity */}
             <Link href="/" className="flex items-center space-x-2 sm:space-x-3.5 group py-0.5 relative shrink-0">
               <img
-                src="/ruas-logo.png"
+                src="/ruas-logo.webp"
                 alt="Ramaiah University of Applied Sciences"
                 className="h-7 sm:h-9 lg:h-12 3xl:h-16 w-auto max-w-[110px] sm:max-w-none object-contain group-hover:scale-105 transition-transform duration-300"
               />
@@ -131,7 +131,7 @@ export default function Nav() {
               <span className="h-6 sm:h-8 lg:h-10 w-[1.5px] bg-slate-300/80 rounded-full shrink-0" />
 
               <img
-                src="/leads-short-logo.png"
+                src="/leads-short-logo.webp"
                 alt="LEADS Next Gen Centre - RUAS"
                 className="h-8 sm:h-11 lg:h-15 3xl:h-20 w-auto max-w-[130px] sm:max-w-none object-contain group-hover:scale-105 transition-transform duration-300"
               />
@@ -212,7 +212,7 @@ export default function Nav() {
                                 Catalyst Leadership Talk Series
                               </span>
                               <span className="text-[9px] bg-[#DE3F11]/15 text-[#DE3F11] border border-[#DE3F11]/30 px-2 py-0.5 rounded-md font-extrabold uppercase shrink-0">
-                                3.0 – 8.0
+                                3.0 – 13.0
                               </span>
                             </div>
                             <div className="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed truncate">

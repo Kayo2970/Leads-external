@@ -108,7 +108,7 @@ export default function CatalystSeriesModal({
             </h2>
 
             <p className="text-xs sm:text-sm text-[#E2D9F3]/90 leading-relaxed max-w-3xl">
-              Our signature executive masterclass and leadership talk series designed to build core non-technical business acumen, ethical governance, personal branding, digital adaptability, and attitude development across 7+ active editions.
+              Our signature executive masterclass and leadership talk series designed to build core non-technical business acumen, ethical governance, personal branding, digital adaptability, and attitude development across {catalystEvents.length} editions.
             </p>
           </div>
 

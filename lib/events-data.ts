@@ -117,6 +117,40 @@ export const EVENTS_DATA: LEADSEvent[] = [
     ],
     editions: []
   },
+  {
+    id: "educational-excellence-awards-2026",
+    placeholderId: 90,
+    name: "Educational Excellence Awards Ceremony 2026",
+    seriesName: "Institutional Ceremonies",
+    category: "Institutional",
+    subCategory: "Institutional Ceremonies",
+    tagline: "Dr. Pallabi Mund and Dr. Subhadeep Mukherjee honoured for industry-academia partnership and start-up incubation",
+    date: "30 Sep 2026",
+    location: "MDP Room, M. S. Ramaiah University of Applied Sciences, Bengaluru",
+    attendees: "Awardees, Guests & Students",
+    badgeColor: "bg-purple-100 text-[#9C1256] border-purple-200",
+    logoSvg: "award",
+    photo: "/events/Educational Excellence Awards Ceremony 2026.webp",
+    gallery: ["/events/Educational Excellence Awards Ceremony 2026.webp"],
+    featured: false,
+    description: "Organised by Abhivandana Foundation and AIMS (Karnataka & Kerala Chapter), hosted by the Faculty of Management and Commerce and co-hosted by LEADS Next Gen Centre, the ceremony recognised contributions to education. Dr. Pallabi Mund, Centre Head, LEADS, received the Industry-Academia Partnership Award, and Dr. Subhadeep Mukherjee, CEO, RTBI, received the Best Incubator for the Start-ups & Innovation Award.",
+    seriesHighlights: [
+      "Industry-Academia Partnership Award to Dr. Pallabi Mund",
+      "Best Incubator for the Start-ups & Innovation Award to Dr. Subhadeep Mukherjee",
+      "Awards across 13 categories recognising leaders and institutions in education",
+      "Vote of thanks by Dr. Subhadeep Mukherjee on behalf of the host institute"
+    ],
+    outcomes: [
+      "Recognition for MSRUAS: The awards highlighted the university's work in start-up development, innovation and industry-academia collaboration.",
+      "Industry-Academia Connect: The ceremony reinforced the value of stronger links between institutions and industry."
+    ],
+    speakers: [
+      "Prof. Kuldeep Kumar Raina (Vice Chancellor, RUAS) – Chief Guest",
+      "Ms. Yesashwini Ramaswamy (Founder & CEO, Culturelytics) – Guest of Honour",
+      "Dr. P. Narayana Reddy (National Treasurer & RVP, AIMS) – Presiding Officer"
+    ],
+    editions: []
+  },
 
   // 2. Outreach Events
   {
@@ -434,6 +468,74 @@ export const EVENTS_DATA: LEADSEvent[] = [
     ],
     editions: []
   },
+  {
+    id: "gears-2026-summit",
+    placeholderId: 88,
+    name: "GEARS 2026 – Global Higher Education & AI Readiness Summit",
+    seriesName: "Outreach Programmes",
+    category: "Outreach",
+    subCategory: "Outreach",
+    tagline: "Preparing higher education institutions for artificial intelligence, with the student experience at the centre",
+    date: "27 Oct 2026",
+    location: "Prestige Centre for Performing Arts, Kanakapura Road, Bengaluru",
+    attendees: "LEADS Delegates",
+    badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+    logoSvg: "users",
+    photo: "/events/GEARS 2026 Global Higher Education and AI Readiness Summit.webp",
+    gallery: ["/events/GEARS 2026 Global Higher Education and AI Readiness Summit.webp"],
+    featured: false,
+    description: "LEADS Next Gen Centre was represented at GEARS 2026, presented by HigherEdBPO Inc. The one-day summit brought together academic leaders, technology executives, faculty, startup teams and students, with Prof. Sowmya Narayanan Sadagopan as Chief Guest, an international keynote by Jim Brigadier, two panel discussions and the Global Smart Campus Innovation Challenge.",
+    seriesHighlights: [
+      "International keynote by Jim Brigadier on using AI in higher education while keeping human judgment at the centre",
+      "Panel: AI-Ready Higher Education – From Strategy to Institutional Transformation",
+      "Panel: Innovation, Technology and the Future of AI-Enabled Higher Education",
+      "Global Smart Campus Innovation Challenge with six finalist student and startup teams"
+    ],
+    outcomes: [
+      "AI Readiness: Delegates heard academic and industry views on strategy, governance and responsible AI, including keeping a human in the loop for decisions about students.",
+      "Young Innovators: Student and startup teams pitched AI-based smart campus ideas to an expert jury."
+    ],
+    speakers: [
+      "Prof. Sowmya Narayanan Sadagopan (Founding Director, IIIT Bangalore) – Chief Guest",
+      "Mr. Jim Brigadier (Chief Revenue Officer, Lockstep Technology Group)",
+      "Dr. Naveen Yeri (Head of Data & AI for COO, Wells Fargo)",
+      "Mr. Arun Kumar C. N. (Co-Founder & CEO, HigherEdBPO)"
+    ],
+    editions: []
+  },
+  {
+    id: "tech-e-summit-2026",
+    placeholderId: 89,
+    name: "4th Edition of Tech-E Summit 2026 – Investor Connect Day",
+    seriesName: "Outreach Programmes",
+    category: "Outreach",
+    subCategory: "Outreach",
+    tagline: "From Innovation to Integration: Powering the Next Wave of Tech Entrepreneurship",
+    date: "6–7 Aug 2026",
+    location: "Bengaluru",
+    attendees: "LEADS Delegates",
+    badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+    logoSvg: "users",
+    photo: "/events/Tech-E Summit 2026.webp",
+    gallery: ["/events/Tech-E Summit 2026.webp"],
+    featured: false,
+    description: "LEADS Next Gen Centre took part in the 4th Edition of Tech-E Summit 2026 to build startup mentoring and investor outreach. At the Investor Connect Day on 6 August, Dr. Subhadeep Mukherjee and Mr. Bhawen Maroo presented the pitch deck they had developed for Indibiotek Pvt. Ltd. to investors.",
+    seriesHighlights: [
+      "Startup speed dating with investors, VCs, angel investors and mentors",
+      "Accelerated pitching for proof-of-concept and growth-stage startups",
+      "Investor Roundtable: What Investors Seek in the Age of AI and Deep Tech",
+      "Leadership Fireside: From Innovation to Integration"
+    ],
+    outcomes: [
+      "Investor Exposure: Indibiotek Pvt. Ltd., a LEADS-mentored startup, presented its proposition to an investor audience.",
+      "Ecosystem Linkages: New connections opened avenues for startup mentoring, incubation support and industry collaboration."
+    ],
+    speakers: [
+      "Dr. Subhadeep Mukherjee (Associate Professor, FMC RUAS) – Indibiotek pitch",
+      "Mr. Bhawen Maroo (BBA 6th Semester, FMC RUAS) – Indibiotek pitch"
+    ],
+    editions: []
+  },
 
   // 3. Catalyst Leadership Talk Series
   {
@@ -665,6 +767,102 @@ export const EVENTS_DATA: LEADSEvent[] = [
     speakers: [
       "Executive Industry Mentors & Corporate Strategy Directors",
       "LEADS Centre Leadership & Faculty Mentors"
+    ],
+    editions: []
+  },
+  {
+    id: "catalyst-10",
+    placeholderId: 93,
+    name: "Catalyst Insights: Leadership Talk Series 10.0",
+    seriesName: "Catalyst Series",
+    category: "Catalyst",
+    subCategory: "Catalyst Leadership Talk Series",
+    tagline: "From Campus to Corporate & Entrepreneurship: Skills That Actually Matter with Mr. Kishore BS (Co-founder, StockByte)",
+    date: "18 Sep 2026",
+    location: "MDP Room, Faculty of Management and Commerce (FMC), RUAS",
+    attendees: "Students & Faculty Delegates",
+    badgeColor: "bg-[#DE3F11]/10 text-[#DE3F11] border-[#DE3F11]/20",
+    logoSvg: "zap",
+    photo: "/events/Catalyst Insight Leadership Talk Series 10.0.webp",
+    gallery: ["/events/Catalyst Insight Leadership Talk Series 10.0.webp"],
+    featured: true,
+    description: "Catalyst 10.0, led by Mr. Kishore BS (Mehrwade), Co-founder of StockByte, explored the move from campus to corporate life and entrepreneurship. He shared his own journey from employment to building ventures, and stressed practical skills, continuous learning, networking and adaptability.",
+    seriesHighlights: [
+      "Practical skills and experience alongside academic knowledge",
+      "The journey from employment to entrepreneurship with limited resources",
+      "Gaining industry experience and building professional networks before starting up",
+      "Adapting to technology, AI and changing market needs"
+    ],
+    outcomes: [
+      "Career Readiness: Students gained practical insight into internships, early careers and continuous learning.",
+      "Entrepreneurial Insight: Students understood the value of experience, networking and adaptability before starting a venture."
+    ],
+    speakers: [
+      "Mr. Kishore BS (Mehrwade) (Co-founder, StockByte)"
+    ],
+    editions: []
+  },
+  {
+    id: "catalyst-11",
+    placeholderId: 91,
+    name: "Catalyst Insight: Leadership Talk Series 11.0",
+    seriesName: "Catalyst Series",
+    category: "Catalyst",
+    subCategory: "Catalyst Leadership Talk Series",
+    tagline: "Entrepreneurship as a Career: From Campus to Startup with Mr. Jaideep Tiwari (Co-Founder & CTO, Enfireix Technologies)",
+    date: "29 Sep 2026",
+    location: "RTC, Peenya Campus",
+    attendees: "Students & Faculty Delegates",
+    badgeColor: "bg-[#DE3F11]/10 text-[#DE3F11] border-[#DE3F11]/20",
+    logoSvg: "zap",
+    photo: "/events/Catalyst Insight Leadership Talk Series 11.0.webp",
+    gallery: ["/events/Catalyst Insight Leadership Talk Series 11.0.webp"],
+    featured: true,
+    description: "Catalyst 11.0, led by Mr. Jaideep Tiwari, Co-Founder & CTO of Enfireix Technologies, explored 'Entrepreneurship as a Career: From Campus to Startup.' The session covered building founding teams through hackathons, developing consumer and wellness hardware, and protecting research through patents.",
+    seriesHighlights: [
+      "Hackathons such as Smart India Hackathon as a springboard for startups",
+      "Hardware development: rapid prototyping, bill of materials, testing and user feedback",
+      "Patents and intellectual property, with a case study in bone-conduction technology",
+      "Interactive Q&A on mentorship, technical failures and prototyping costs"
+    ],
+    outcomes: [
+      "Entrepreneurship as a Career: Students saw practical ways to move from campus prototypes to incorporated startups.",
+      "Innovation & IP Literacy: Students understood product engineering stages and why patents matter in deep-tech."
+    ],
+    speakers: [
+      "Mr. Jaideep Tiwari (Co-Founder & CTO, Enfireix Technologies Private Limited)"
+    ],
+    editions: []
+  },
+  {
+    id: "catalyst-12",
+    placeholderId: 92,
+    name: "Catalyst Insights: Leadership Talk Series 12.0",
+    seriesName: "Catalyst Series",
+    category: "Catalyst",
+    subCategory: "Catalyst Leadership Talk Series",
+    tagline: "The Net Zero Journey with Dr. Manoj Kumar Singh (Founder & CEO, Net Zero Think)",
+    date: "09 Oct 2026",
+    location: "MDP Room, M. S. Ramaiah University of Applied Sciences, Bengaluru",
+    attendees: "Students & Faculty Delegates",
+    badgeColor: "bg-[#DE3F11]/10 text-[#DE3F11] border-[#DE3F11]/20",
+    logoSvg: "zap",
+    photo: "/events/Catalyst Insight Leadership Talk Series 12.0.webp",
+    gallery: ["/events/Catalyst Insight Leadership Talk Series 12.0.webp"],
+    featured: true,
+    description: "Catalyst 12.0, led by Dr. Manoj Kumar Singh, Founder and CEO of Net Zero Think Private Limited, explored 'The Net Zero Journey.' The session covered climate change, cutting greenhouse gas emissions, managing energy, water and waste, and the role of leaders and institutions in sustainability.",
+    seriesHighlights: [
+      "What net zero means and how rising temperatures affect daily life, agriculture and supply chains",
+      "SOLAR framework: Saving First, Onsite Generation, Load Shifting, Appliance Audit and Renewable Storage",
+      "Everyday habits: cutting vampire power, low-carbon transport and less disposable waste",
+      "Career and business opportunities in sustainability"
+    ],
+    outcomes: [
+      "Net Zero Literacy: Students understood why reducing emissions matters and how to manage energy, water and waste.",
+      "Green Action: Students were encouraged to join campus initiatives such as waste audits, energy monitoring and recycling."
+    ],
+    speakers: [
+      "Dr. Manoj Kumar Singh (Founder & CEO, Net Zero Think Private Limited)"
     ],
     editions: []
   },

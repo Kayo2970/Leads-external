@@ -35,7 +35,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Academic & Institution",
     name: "Faculty of Management and Commerce (FMC), RUAS",
     type: "Academic Collaboration Partner",
-    logo: "/images/partners/ruas-fmc.png",
+    logo: "/images/partners/ruas-fmc.webp",
     description:
       "Primary academic collaboration partner providing institutional deanship, faculty mentorship, curriculum design, and accredited executive certification.",
     collaborationScope: "FDP, MDP, Joint Research Whitepapers & Academic Governance",
@@ -47,7 +47,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Startup & Incubation",
     name: "Ramaiah Technology Business Incubator (RTBI)",
     type: "Incubation & Venture Accelerator Partner",
-    logo: "/images/partners/rtbi.png",
+    logo: "/images/partners/rtbi.webp",
     description:
       "Technology business incubator offering seed grants, prototyping support, and venture acceleration for LEADS student founders.",
     collaborationScope: "Incubation Pipeline, Pitch Demo Days & Seed Capital Access",
@@ -59,7 +59,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Government & Missions",
     name: "Government of Karnataka",
     type: "State Strategic Partner",
-    logo: "/images/partners/govt-karnataka.png",
+    logo: "/images/partners/govt-karnataka.webp",
     description:
       "State government institutional collaboration supporting public sector leadership programs, skill upliftment initiatives, and regional summits.",
     collaborationScope: "Public Administration Workshops & State Skill Development",
@@ -71,7 +71,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Government & Missions",
     name: "K-TECH (Karnataka Innovation & Technology Society)",
     type: "State Innovation & Tech Partner",
-    logo: "/images/partners/k-tech.png",
+    logo: "/images/partners/k-tech.webp",
     description:
       "Government of Karnataka technology flagship powering deep-tech entrepreneurship, innovation hubs, and skill development.",
     collaborationScope: "Technology Incubation, Skill Missions & Innovation Grants",
@@ -95,7 +95,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Industry & Corporate",
     name: "Bangalore Chamber of Industry and Commerce (BCIC)",
     type: "Regional Industry & Trade Partner",
-    logo: "/images/partners/bcic.png",
+    logo: "/images/partners/bcic.webp",
     description:
       "Premier regional industrial chamber driving trade leadership, enterprise capability building, and CXO executive interaction.",
     collaborationScope: "Executive LDP, Corporate Governance & Industry Networking",
@@ -107,7 +107,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Academic & Institution",
     name: "Indian Society for Training & Development (ISTD)",
     type: "National HR & Capability Partner",
-    logo: "/images/partners/istd.png",
+    logo: "/images/partners/istd.webp",
     description:
       "National professional body empowering trainers, HR leaders, and organizational development specialists with certified training frameworks.",
     collaborationScope: "Faculty Pedagogy, Trainer Certification & HR Masterclasses",
@@ -131,7 +131,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Industry & Corporate",
     name: "National HRD Network (NHRDN)",
     type: "Human Capital & Leadership Partner",
-    logo: "/images/partners/nhrd.png",
+    logo: "/images/partners/nhrd.webp",
     description:
       "National apex body of HR professionals advancing human resource development, executive talent management, and strategic leadership.",
     collaborationScope: "Leadership Capability Studies & Human Capital Conclaves",
@@ -143,7 +143,7 @@ const PARTNERS_DATA: PartnerItem[] = [
     category: "Academic & Institution",
     name: "Association of Indian Management Schools (AIMS)",
     type: "Academic Management Association",
-    logo: "/images/partners/aims.png",
+    logo: "/images/partners/aims.webp",
     description:
       "Network of management schools promoting excellence in business education, dean leadership, research publications, and academic quality.",
     collaborationScope: "FDP Pedagogy, Academic Deanship & B-School Research",

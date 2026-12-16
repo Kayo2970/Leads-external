@@ -207,7 +207,7 @@ function EventsContent() {
                       </span>
                       <span className="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wide">
                         {group.name === "Catalyst Leadership Talk Series"
-                          ? `8 Editions Archived (3.0 – 13.0)`
+                          ? `11 Editions Archived (3.0 – 13.0)`
                           : `${groupEvents.length} ${groupEvents.length === 1 ? "Edition" : "Editions"}`}
                       </span>
                     </div>
@@ -237,7 +237,7 @@ function EventsContent() {
                                   <span>Masterclass Series</span>
                                 </span>
                                 <span className="text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/10 text-white border border-white/20">
-                                  8 Editions (3.0 – 13.0) • 1,700+ Delegates
+                                  11 Editions (3.0 – 13.0) • 1,700+ Delegates
                                 </span>
                               </div>
 
@@ -250,7 +250,7 @@ function EventsContent() {
                               </p>
 
                               <p className="text-xs sm:text-sm text-white/80 leading-relaxed line-clamp-3 sm:line-clamp-none">
-                                Our signature executive masterclass series designed to build core non-technical business acumen, ethical governance, personal branding, digital adaptability, and attitude development across 7+ active editions.
+                                Our signature executive masterclass series designed to build core non-technical business acumen, ethical governance, personal branding, digital adaptability, and attitude development across 11 editions.
                               </p>
 
                               {/* HIGHLIGHTS PREVIEW OF ACTIVE EDITIONS */}
@@ -273,7 +273,10 @@ function EventsContent() {
                                     { id: "catalyst-7", num: "7.0", title: "Tech Management (IEEE)", year: "2026", idx: 4, hideMobile: true },
                                     { id: "catalyst-8", num: "8.0", title: "AI in Healthcare", year: "2026", idx: 5, hideMobile: true },
                                     { id: "catalyst-9", num: "9.0", title: "Strategic Negotiation", year: "2026", idx: 6 },
-                                    { id: "catalyst-13", num: "13.0", title: "Agentic AI Era", year: "2026", idx: 7 },
+                                    { id: "catalyst-10", num: "10.0", title: "Skills That Matter", year: "2026", idx: 7 },
+                                    { id: "catalyst-11", num: "11.0", title: "Campus to Startup", year: "2026", idx: 8 },
+                                    { id: "catalyst-12", num: "12.0", title: "The Net Zero Journey", year: "2026", idx: 9 },
+                                    { id: "catalyst-13", num: "13.0", title: "Agentic AI Era", year: "2026", idx: 10 },
                                   ].map((item) => {
                                     const isCurrent = currentCatalystIndex === item.idx;
                                     return (

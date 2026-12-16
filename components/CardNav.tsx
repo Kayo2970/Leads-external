@@ -36,7 +36,7 @@ export interface CardNavProps {
 }
 
 export const CardNav: React.FC<CardNavProps> = ({
-  logo = "/ruas-logo.png",
+  logo = "/ruas-logo.webp",
   logoAlt = "LEADS Next Gen Centre",
   items,
   className = "",
@@ -192,13 +192,13 @@ export const CardNav: React.FC<CardNavProps> = ({
           <Link href="/" onClick={closeMenu} className="logo-container">
             <div className="flex items-center space-x-2">
               <img
-                src="/ruas-logo.png"
+                src="/ruas-logo.webp"
                 alt="Ramaiah University"
                 className="h-7 w-auto object-contain"
               />
               <span className="h-6 w-[1px] bg-slate-300" />
               <img
-                src="/leads-short-logo.png"
+                src="/leads-short-logo.webp"
                 alt="LEADS Next Gen"
                 className="h-8 w-auto object-contain"
               />

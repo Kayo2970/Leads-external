@@ -24,7 +24,7 @@ export default function Footer() {
             <Link href="/" className="inline-block group">
               <div className="bg-white/95 px-4 py-2 rounded-2xl border border-white/20 inline-block shadow-md group-hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/leads-header-logo.png"
+                  src="/leads-header-logo.webp"
                   alt="LEADS Next Gen Centre - Ramaiah University of Applied Sciences"
                   className="h-11 sm:h-12 w-auto object-contain"
                 />
@@ -219,7 +219,7 @@ export default function Footer() {
             className="bg-white/95 px-4 py-2 rounded-2xl border border-white/20 shadow-md inline-flex items-center justify-center hover:scale-105 transition-transform duration-300"
           >
             <img
-              src="/fmc-logo-white.png"
+              src="/fmc-logo-white.webp"
               alt="Faculty of Management and Commerce - M. S. Ramaiah University of Applied Sciences"
               className="h-8 sm:h-9 w-auto object-contain"
             />

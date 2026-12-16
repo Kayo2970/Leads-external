@@ -157,7 +157,7 @@ export default function AboutPage() {
               >
                 <div className="p-4 sm:p-5 3xl:p-8 flex items-center justify-center">
                   <img
-                    src="/leads-header-logo.png"
+                    src="/leads-header-logo.webp"
                     alt="LEADS Next Gen Centre - Ramaiah University of Applied Sciences"
                     className="h-12 sm:h-16 3xl:h-20 w-auto object-contain"
                   />
@@ -186,7 +186,7 @@ export default function AboutPage() {
                   className="p-4 sm:p-5 3xl:p-8 flex items-center justify-center cursor-pointer"
                 >
                   <img
-                    src="/fmc-logo-white.png"
+                    src="/fmc-logo-white.webp"
                     alt="Faculty of Management and Commerce - RUAS"
                     className="h-12 sm:h-16 3xl:h-20 w-auto object-contain"
                   />
