@@ -23,6 +23,7 @@ import {
   ExternalLink,
   Camera,
 } from "lucide-react";
+import { latestDate } from "@/lib/events-data";
 
 export interface ProgramItem {
   id: string;
@@ -452,7 +453,9 @@ function ProgramsContent() {
           </div>
 
           {visibleGroups.map((group) => {
-            const groupPrograms = PROGRAMS_DATA.filter((p) => p.category === group.name);
+            const groupPrograms = PROGRAMS_DATA.filter((p) => p.category === group.name).sort(
+              (a, b) => latestDate(b.duration) - latestDate(a.duration)
+            );
             if (groupPrograms.length === 0) return null;
 
             return (

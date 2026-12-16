@@ -36,7 +36,15 @@ export interface LEADSEvent {
   editions: LEADSEventEdition[];
 }
 
-export const EVENTS_DATA: LEADSEvent[] = [
+// Timestamp of the latest date in a label such as "3–5 Nov 2026" or "22–23 Aug 2026 • 12–13 Sep 2026".
+export function latestDate(label: string): number {
+  const months = "JanFebMarAprMayJunJulAugSepOctNovDec";
+  const pattern = /(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4})/g;
+  const times = Array.from(label.matchAll(pattern), (m) => Date.UTC(Number(m[3]), months.indexOf(m[2]) / 3, Number(m[1])));
+  return Math.max(0, ...times);
+}
+
+const EVENT_RECORDS: LEADSEvent[] = [
   // 1. Institutional Ceremonies
   {
     id: "leads-inaugural-function",
@@ -1153,3 +1161,6 @@ export const EVENTS_DATA: LEADSEvent[] = [
     editions: []
   }
 ];
+
+// Newest first. Pages filter this list by category, so each category keeps this order.
+export const EVENTS_DATA: LEADSEvent[] = [...EVENT_RECORDS].sort((a, b) => latestDate(b.date) - latestDate(a.date));

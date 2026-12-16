@@ -175,7 +175,7 @@ function EventsContent() {
                 >
                   <span>{group.name}</span>
                   <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-purple-100 text-[#9C1256] font-extrabold group-hover:bg-white/20 group-hover:text-white">
-                    {group.name === "Catalyst Leadership Talk Series" ? "7" : groupEvents.length}
+                    {groupEvents.length}
                   </span>
                 </button>
               );
@@ -266,17 +266,17 @@ function EventsContent() {
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 text-xs text-white/90 font-medium">
                                   {[
-                                    { id: "catalyst-3", num: "3.0", title: "Structured Thinking", year: "2025", idx: 0 },
-                                    { id: "catalyst-4", num: "4.0", title: "Personal Branding", year: "2025", idx: 1 },
-                                    { id: "catalyst-5", num: "5.0", title: "Attitude Dev. (Mr. Hemanth)", year: "2025", idx: 2 },
-                                    { id: "catalyst-6", num: "6.0", title: "Digital Leadership", year: "2026", idx: 3 },
-                                    { id: "catalyst-7", num: "7.0", title: "Tech Management (IEEE)", year: "2026", idx: 4, hideMobile: true },
+                                    { id: "catalyst-13", num: "13.0", title: "Agentic AI Era", year: "2026", idx: 0 },
+                                    { id: "catalyst-12", num: "12.0", title: "The Net Zero Journey", year: "2026", idx: 1 },
+                                    { id: "catalyst-11", num: "11.0", title: "Campus to Startup", year: "2026", idx: 2 },
+                                    { id: "catalyst-10", num: "10.0", title: "Skills That Matter", year: "2026", idx: 3 },
+                                    { id: "catalyst-9", num: "9.0", title: "Strategic Negotiation", year: "2026", idx: 4 },
                                     { id: "catalyst-8", num: "8.0", title: "AI in Healthcare", year: "2026", idx: 5, hideMobile: true },
-                                    { id: "catalyst-9", num: "9.0", title: "Strategic Negotiation", year: "2026", idx: 6 },
-                                    { id: "catalyst-10", num: "10.0", title: "Skills That Matter", year: "2026", idx: 7 },
-                                    { id: "catalyst-11", num: "11.0", title: "Campus to Startup", year: "2026", idx: 8 },
-                                    { id: "catalyst-12", num: "12.0", title: "The Net Zero Journey", year: "2026", idx: 9 },
-                                    { id: "catalyst-13", num: "13.0", title: "Agentic AI Era", year: "2026", idx: 10 },
+                                    { id: "catalyst-7", num: "7.0", title: "Tech Management (IEEE)", year: "2026", idx: 6, hideMobile: true },
+                                    { id: "catalyst-6", num: "6.0", title: "Digital Leadership", year: "2026", idx: 7 },
+                                    { id: "catalyst-5", num: "5.0", title: "Attitude Dev. (Mr. Hemanth)", year: "2025", idx: 8 },
+                                    { id: "catalyst-4", num: "4.0", title: "Personal Branding", year: "2025", idx: 9 },
+                                    { id: "catalyst-3", num: "3.0", title: "Structured Thinking", year: "2025", idx: 10 },
                                   ].map((item) => {
                                     const isCurrent = currentCatalystIndex === item.idx;
                                     return (
