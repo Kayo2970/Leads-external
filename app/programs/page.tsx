@@ -499,79 +499,79 @@ function ProgramsContent() {
                         id={program.id}
                         className="bg-white rounded-2xl p-6 sm:p-8 border border-purple-200 shadow-md hover:border-[#DE3F11]/40 hover:shadow-xl transition-all duration-300"
                       >
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                           {/* TEXT COLUMN */}
                           <div
-                            className={`lg:col-span-6 space-y-5 flex flex-col justify-between ${
+                            className={`lg:col-span-6 space-y-5 sm:space-y-6 flex flex-col justify-between ${
                               isContentLeft ? "lg:order-1" : "lg:order-2"
                             }`}
                           >
-                            <div className="space-y-4">
-                              <div className="space-y-1.5">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-purple-100 text-[#9C1256] border border-purple-200">
+                            <div className="space-y-4 sm:space-y-5">
+                              <div className="space-y-2">
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  <span className="text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-md bg-purple-100 text-[#9C1256] border border-purple-200">
                                     {program.badge}
                                   </span>
                                   {program.id !== "vanguard-program" &&
                                     program.id !== "energy-refresher-program" && (
-                                      <span className="text-xs font-bold text-slate-500">
+                                      <span className="text-xs sm:text-sm font-bold text-slate-500">
                                         {program.category}
                                       </span>
                                     )}
                                 </div>
 
-                                <h3 className="text-xl sm:text-3xl font-extrabold text-[#1E0C3D] leading-tight">
+                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1E0C3D] leading-tight">
                                   {program.title}
                                 </h3>
 
-                                <p className="text-xs sm:text-sm font-semibold text-[#DE3F11]">
+                                <p className="text-sm sm:text-base lg:text-lg font-semibold text-[#DE3F11] leading-snug">
                                   {program.subtitle}
                                 </p>
                               </div>
 
-                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                                 {program.description}
                               </p>
 
                               {/* Metadata Box */}
-                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-purple-50/70 border border-purple-100 text-xs">
-                                <div>
-                                  <div className="text-[10px] uppercase font-bold text-slate-400">
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 sm:p-4 rounded-xl bg-purple-50/70 border border-purple-100">
+                                <div className="min-w-0">
+                                  <div className="text-[11px] sm:text-xs uppercase font-bold text-slate-400">
                                     Format & Duration
                                   </div>
-                                  <div className="font-bold text-[#1E0C3D] mt-0.5 truncate">
+                                  <div className="text-xs sm:text-sm font-bold text-[#1E0C3D] mt-0.5 leading-snug">
                                     {program.duration}
                                   </div>
                                 </div>
 
-                                <div>
-                                  <div className="text-[10px] uppercase font-bold text-slate-400">
+                                <div className="min-w-0">
+                                  <div className="text-[11px] sm:text-xs uppercase font-bold text-slate-400">
                                     Venue / Location
                                   </div>
-                                  <div className="font-bold text-[#1E0C3D] mt-0.5 truncate">
+                                  <div className="text-xs sm:text-sm font-bold text-[#1E0C3D] mt-0.5 leading-snug">
                                     {program.location}
                                   </div>
                                 </div>
 
-                                <div>
-                                  <div className="text-[10px] uppercase font-bold text-slate-400">
+                                <div className="min-w-0">
+                                  <div className="text-[11px] sm:text-xs uppercase font-bold text-slate-400">
                                     Target Cohort
                                   </div>
-                                  <div className="font-bold text-[#9C1256] mt-0.5 truncate">
+                                  <div className="text-xs sm:text-sm font-bold text-[#9C1256] mt-0.5 leading-snug">
                                     {program.audience}
                                   </div>
                                 </div>
                               </div>
 
                               {/* Highlights Bullet List */}
-                              <div className="space-y-2">
-                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#9C1256]">
+                              <div className="space-y-2.5">
+                                <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#9C1256]">
                                   Core Pillars & Key Deliverables
                                 </div>
-                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 leading-snug">
                                   {program.highlights.map((hl, hlIdx) => (
                                     <li key={hlIdx} className="flex items-start space-x-2">
-                                      <CheckCircle className="w-3.5 h-3.5 text-[#DE3F11] shrink-0 mt-0.5" />
+                                      <CheckCircle className="w-4 h-4 text-[#DE3F11] shrink-0 mt-0.5" />
                                       <span>{hl}</span>
                                     </li>
                                   ))}
@@ -584,10 +584,10 @@ function ProgramsContent() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedProgram(program)}
-                                className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-[#9C1256] to-[#DE3F11] text-white shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center space-x-2 cursor-pointer"
+                                className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-[#9C1256] to-[#DE3F11] text-white shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center space-x-2 cursor-pointer"
                               >
                                 <span>Read Full Details & Agenda</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
+                                <ArrowRight className="w-4 h-4" />
                               </button>
 
                               {program.id === "bls-summit" && (
@@ -595,10 +595,10 @@ function ProgramsContent() {
                                   href="https://www.bharatleadsummit.com/"
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs bg-purple-50 text-[#1E0C3D] border border-purple-200 hover:border-[#DE3F11] hover:text-[#DE3F11] transition-all flex items-center justify-center space-x-1.5"
+                                  className="w-full sm:w-auto px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-purple-50 text-[#1E0C3D] border border-purple-200 hover:border-[#DE3F11] hover:text-[#DE3F11] transition-all flex items-center justify-center space-x-1.5"
                                 >
                                   <span>Summit Website</span>
-                                  <ExternalLink className="w-3.5 h-3.5" />
+                                  <ExternalLink className="w-4 h-4" />
                                 </a>
                               )}
                             </div>
