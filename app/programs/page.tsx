@@ -260,7 +260,7 @@ const PROGRAMS_DATA: ProgramItem[] = [
       "Mindful leadership frameworks, workplace stress resilience & values-driven managerial effectiveness",
       "Experiential case discussions, ethical corporate governance & inspiring tomorrow's visionary leaders",
     ],
-    duration: "2-Day Experiential MDP • Faculty & Corporate Delegates",
+    duration: "13–14 Oct 2026 • Faculty & Corporate Delegates",
     location: "Faculty of Management and Commerce, RUAS, Bengaluru",
     photo: "/events/gita-mdp/gita-mdp-05.webp",
     gallery: [
