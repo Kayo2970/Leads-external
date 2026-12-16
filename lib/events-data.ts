@@ -536,6 +536,40 @@ export const EVENTS_DATA: LEADSEvent[] = [
     ],
     editions: []
   },
+  {
+    id: "bengaluru-skill-summit-2026",
+    placeholderId: 94,
+    name: "Bengaluru Skill Summit 2026",
+    seriesName: "Outreach Programmes",
+    category: "Outreach",
+    subCategory: "Outreach",
+    tagline: "Workforce 2030: Scale, Systems, Synergy",
+    date: "3–5 Nov 2026",
+    location: "The Lalit Ashok, Bengaluru",
+    attendees: "LEADS Delegates",
+    badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+    logoSvg: "users",
+    photo: "/events/Bengaluru Skill Summit 2026.webp",
+    gallery: ["/events/Bengaluru Skill Summit 2026.webp"],
+    featured: false,
+    description: "LEADS Next Gen Centre attended the second edition of Bengaluru Skill Summit, organised by the Government of Karnataka's Department of Skill Development, Entrepreneurship and Livelihood. The three-day programme brought together government, industry, academia and youth around the theme 'Workforce 2030: Scale, Systems, Synergy.'",
+    seriesHighlights: [
+      "Four tracks: Emerging Skills, Skills for All, Innovation and Global Skills",
+      "Sessions on lifelong learning, future jobs, inclusive skilling and employability",
+      "Discussions on AI-augmented skillsets and global career pathways",
+      "Skill expo, youth engagement and the Kaushalya Karnataka Awards"
+    ],
+    outcomes: [
+      "Future-Ready Skills: The programme highlighted continuous upskilling, practical skill assessment and AI-enabled capability.",
+      "Collaboration: It underlined coordinated action between government, industry and academia on workforce needs."
+    ],
+    speakers: [
+      "Shri Subroto Bagchi (Chairman, Vision Group for Skill Development) – listed keynote",
+      "Dr. Gururaj ‘Desh’ Deshpande (Entrepreneur & Philanthropist) – listed keynote",
+      "Dr. R. Balasubramaniam (Member, NITI Aayog) – listed keynote"
+    ],
+    editions: []
+  },
 
   // 3. Catalyst Leadership Talk Series
   {
