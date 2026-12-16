@@ -337,6 +337,39 @@ export const EVENTS_DATA: LEADSEvent[] = [
     ],
     editions: []
   },
+  {
+    id: "nhrd-youth-conclave-ias-2026",
+    placeholderId: 85,
+    name: "Youth Conclave & Industry Academia Summit (IAS) – 2026",
+    seriesName: "Outreach Programmes",
+    category: "Outreach",
+    subCategory: "Outreach",
+    tagline: "Leadership, Rewritten: The Language of Future Leaders – Empathy, Excellence & Empowerment",
+    date: "21 Oct 2026",
+    location: "XIME, Bengaluru",
+    attendees: "LEADS Student Delegates",
+    badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+    logoSvg: "users",
+    photo: "/events/NHRD Youth Conclave and Industry Academia Summit 2026.webp",
+    gallery: ["/events/NHRD Youth Conclave and Industry Academia Summit 2026.webp"],
+    featured: false,
+    description: "LEADS Next Gen Centre attended the Youth Conclave & Industry Academia Summit, powered by NHRD Bangalore Chapter and hosted by HRuday and XIME Bangalore. Ms. Jyoti (Consilio) spoke about preparing for a changing world of work, and Dr. Naganagouda S. J. (NHRD) encouraged students to practise excellence, empathy and empowerment.",
+    seriesHighlights: [
+      "Preparing for a workplace shaped by artificial intelligence, automation and a multigenerational workforce",
+      "Understanding the business, the customer and the technology when applying for a role",
+      "Three areas for long-term professional growth: results, relationships and relevance",
+      "Excellence, empathy and empowerment illustrated through examples from Indian history and society"
+    ],
+    outcomes: [
+      "Career Readiness: Students were encouraged to strengthen their skills and competencies, build relationships, stay curious and adaptable, and protect their well-being.",
+      "Responsible Leadership: The addresses highlighted perseverance, empathy, empowerment and purposeful action as foundations for leadership."
+    ],
+    speakers: [
+      "Ms. Jyoti (HR Leader for APAC/ME, Consilio, Bengaluru)",
+      "Dr. Naganagouda S. J. (Secretary, NHRD)"
+    ],
+    editions: []
+  },
 
   // 3. Catalyst Leadership Talk Series
   {
