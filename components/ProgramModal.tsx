@@ -25,6 +25,13 @@ interface ProgramModalProps {
 export default function ProgramModal({ program, onClose }: ProgramModalProps) {
   const [showTop, setShowTop] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeImage, setActiveImage] = useState<string>("");
+
+  useEffect(() => {
+    if (program?.photo) {
+      setActiveImage(program.photo);
+    }
+  }, [program]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -123,7 +130,7 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
               <div className="lg:col-span-5 flex justify-center items-center">
                 <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl group w-full aspect-[16/9] bg-[#180A30]">
                   <img
-                    src={program.photo}
+                    src={activeImage || program.photo}
                     alt={program.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 absolute inset-0"
                   />
@@ -158,6 +165,62 @@ export default function ProgramModal({ program, onClose }: ProgramModalProps) {
             ))}
           </div>
         </div>
+
+        {/* SPEAKERS / RESOURCE PERSONS SECTION */}
+        {program.speakers && program.speakers.length > 0 && (
+          <div className="space-y-3">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#DE3F11]">
+              Distinguished Resource Persons & Experts
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {program.speakers.map((spk, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center space-x-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#DE3F11]/40 transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#9C1256] to-[#DE3F11] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+                    {idx + 1}
+                  </div>
+                  <span className="text-xs sm:text-sm font-semibold text-white/95">
+                    {spk}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* PHOTO GALLERY SECTION */}
+        {program.gallery && program.gallery.length > 1 && (
+          <div className="space-y-3">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#DE3F11] flex items-center justify-between">
+              <span>Event Photo Documentation Gallery</span>
+              <span className="text-[10px] text-white/60 lowercase">
+                ({program.gallery.length} event photos — click to preview)
+              </span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              {program.gallery.map((imgUrl, imgIdx) => (
+                <button
+                  key={imgIdx}
+                  type="button"
+                  onClick={() => setActiveImage(imgUrl)}
+                  className={`relative rounded-xl overflow-hidden aspect-[16/9] border-2 transition-all cursor-pointer group/thumb ${
+                    (activeImage || program.photo) === imgUrl
+                      ? "border-[#DE3F11] ring-2 ring-[#DE3F11]/50 scale-105 shadow-lg"
+                      : "border-white/20 hover:border-white/50 opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={imgUrl}
+                    alt={`Photo ${imgIdx + 1}`}
+                    className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ACTION CTA BAR */}
         <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">

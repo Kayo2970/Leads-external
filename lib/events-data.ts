@@ -643,6 +643,45 @@ export const EVENTS_DATA: LEADSEvent[] = [
 
   // 5. Fireside Talks
   {
+    id: "fireside-talks-entrepreneurial-leadership-ai",
+    placeholderId: 76,
+    name: "Fireside Talk: Entrepreneurial Leadership in the Age of AI",
+    seriesName: "Fireside Talks",
+    category: "Fireside Talk",
+    subCategory: "Fireside Talks",
+    tagline: "Leading, Innovating, and Building Meaningful Ventures in an AI-Driven World",
+    date: "29 Sep 2026",
+    location: "MDP Room, Faculty of Management and Commerce, RUAS",
+    attendees: "Students & Faculty Delegates",
+    badgeColor: "bg-orange-100 text-orange-900 border-orange-200",
+    logoSvg: "users",
+    photo: "/events/fireside-ai/fireside-ai-01.webp",
+    gallery: [
+      "/events/fireside-ai/fireside-ai-01.webp",
+      "/events/fireside-ai/fireside-ai-02.webp"
+    ],
+    featured: true,
+    description: "The LEADS Next Gen Centre, Ramaiah University of Applied Sciences (RUAS), brought together industry and academia for an insightful fireside chat exploring AI, entrepreneurship, innovation, technology adoption, and the future of leadership. Moderated by Dr. Pallabi Mund, the session featured Mr. Anantha Padmanabha (SolaceSquad) and Mr. Surjyadeb Goswami (IBM), giving students practical industry perspectives on building the mindset, capabilities, and leadership needed for tomorrow.",
+    seriesHighlights: [
+      "Industry-academia fireside chat with Mr. Anantha Padmanabha (Co-Founder & Head of Technology, SolaceSquad) and Mr. Surjyadeb Goswami (Product Manager – GTM Strategy, IBM)",
+      "Moderated by Dr. Pallabi Mund, Centre Head, LEADS Next Gen Centre",
+      "Deep dive into AI adoption, entrepreneurial leadership, and building meaningful technology ventures",
+      "Interactive Q&A connecting students with real-world startup and enterprise GTM perspectives"
+    ],
+    outcomes: [
+      "AI-Era Leadership Mindset: Students gained actionable insights into leading teams, adopting emerging AI tools, and innovating responsibly.",
+      "Venture & GTM Clarity: Attendees explored how startups and global enterprises bridge technology creation with go-to-market strategy.",
+      "Industry-Academia Exchange: Strengthened dialogue between students, faculty, and technology practitioners on future-ready capabilities."
+    ],
+    speakers: [
+      "Mr. Anantha Padmanabha (Co-Founder & Head of Technology, SolaceSquad)",
+      "Mr. Surjyadeb Goswami (Product Manager – GTM Strategy, IBM)",
+      "Dr. Pallabi Mund (Moderator – Centre Head, LEADS Next Gen Centre)"
+    ],
+    externalLink: "https://www.instagram.com/p/Dd3SVGIDOog/",
+    editions: []
+  },
+  {
     id: "fireside-talks-change-makers",
     placeholderId: 74,
     name: "Fireside Talk: Global to Local Changemakers",

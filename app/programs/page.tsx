@@ -39,6 +39,8 @@ export interface ProgramItem {
   photo: string;
   placeholderId?: number;
   featured?: boolean;
+  gallery?: string[];
+  speakers?: string[];
 }
 
 const PROGRAM_GROUPS: {
@@ -242,6 +244,39 @@ const PROGRAMS_DATA: ProgramItem[] = [
   },
 
   // 3. FDP / MDP / LDP / SDP DEVELOPMENT PROGRAMMES
+  {
+    id: "gita-ancient-wisdom-mdp",
+    title: "THE GITA: Ancient Wisdom for Today’s Managers",
+    subtitle: "2-Day Experiential Management Development Programme (MDP) on Gita-Based Leadership & Management Excellence",
+    category: "FDP / MDP / LDP / SDP Programmes",
+    badge: "2-Day Experiential MDP",
+    icon: <Sparkles className="w-6 h-6 text-[#DE3F11]" />,
+    audience: "Corporate Managers, Business Executives, Faculty & Management Scholars",
+    description:
+      "A 2-Day Experiential Management Development Programme (MDP) on Gita-Based Leadership & Management Excellence commenced at the Faculty of Management and Commerce, RUAS. Through inspiring discussions and transformative sessions, participants explored how the timeless principles and ancient wisdom of the Bhagavad Gita integrate seamlessly into modern management practices, mindful leadership, managerial effectiveness, and workplace excellence.",
+    highlights: [
+      "Integrating teachings of the Bhagavad Gita into contemporary management & strategic leadership",
+      "Executive masterclasses with Dr. Charles Chow (East-West Group, Singapore) & Dr. S. Shamsundar (ProSIM R&D)",
+      "Mindful leadership frameworks, workplace stress resilience & values-driven managerial effectiveness",
+      "Experiential case discussions, ethical corporate governance & inspiring tomorrow's visionary leaders",
+    ],
+    duration: "2-Day Experiential MDP • Faculty & Corporate Delegates",
+    location: "Faculty of Management and Commerce, RUAS, Bengaluru",
+    photo: "/events/gita-mdp/gita-mdp-05.webp",
+    gallery: [
+      "/events/gita-mdp/gita-mdp-05.webp",
+      "/events/gita-mdp/gita-mdp-01.webp",
+      "/events/gita-mdp/gita-mdp-04.webp",
+      "/events/gita-mdp/gita-mdp-02.webp",
+      "/events/gita-mdp/gita-mdp-03.webp",
+    ],
+    speakers: [
+      "Dr. Charles Chow – Managing Director, East-West Group Pvt. Ltd., Singapore",
+      "Dr. S. Shamsundar – Managing Director, ProSIM R&D Pvt. Ltd.",
+    ],
+    placeholderId: 74,
+    featured: true,
+  },
   {
     id: "casecraft-fdp",
     title: "Case Craft 5.0 – Five-Day FDP",
@@ -594,6 +629,25 @@ function ProgramsContent() {
                                 </span>
                               </div>
                             </div>
+
+                            {/* Additional Photo Gallery Thumbnails */}
+                            {program.gallery && program.gallery.length > 1 && (
+                              <div className="grid grid-cols-5 gap-2 w-full mt-3">
+                                {program.gallery.map((gImg, gIdx) => (
+                                  <div
+                                    key={gIdx}
+                                    onClick={() => setSelectedProgram(program)}
+                                    className="cursor-pointer relative rounded-xl overflow-hidden aspect-[16/9] border border-purple-200 hover:border-[#DE3F11] shadow-xs group/thumb transition-all"
+                                  >
+                                    <img
+                                      src={gImg}
+                                      alt={`Thumbnail ${gIdx + 1}`}
+                                      className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-300"
+                                    />
+                                  </div>
+                                ))}
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
