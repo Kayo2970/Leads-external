@@ -170,3 +170,19 @@ body {
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #9C1256 0%, #DE3F11 100%);
 }
+
+/* Larger type on desktop screens */
+@media (min-width: 1280px) {
+  html {
+    font-size: 112.5%;
+  }
+  html .text-\[9px\]:not([class*="sm:text-"]):not([class*="lg:text-"]) {
+    font-size: 11px;
+  }
+  html .text-\[10px\]:not([class*="sm:text-"]):not([class*="lg:text-"]) {
+    font-size: 12px;
+  }
+  html .text-\[11px\]:not([class*="sm:text-"]):not([class*="lg:text-"]) {
+    font-size: 13px;
+  }
+}
