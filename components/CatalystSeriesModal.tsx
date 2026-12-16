@@ -99,7 +99,7 @@ export default function CatalystSeriesModal({
                 <span>Catalyst Insights Series Archive</span>
               </span>
               <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-white border border-white/20">
-                {catalystEvents.length} Active Masterclass Editions (3.0 – 9.0+)
+                {catalystEvents.length} Active Masterclass Editions (3.0 – 13.0)
               </span>
             </div>
 

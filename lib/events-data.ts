@@ -571,6 +571,38 @@ export const EVENTS_DATA: LEADSEvent[] = [
     ],
     editions: []
   },
+  {
+    id: "catalyst-13",
+    placeholderId: 84,
+    name: "Catalyst Insight: Leadership Talk Series 13.0",
+    seriesName: "Catalyst Series",
+    category: "Catalyst",
+    subCategory: "Catalyst Leadership Talk Series",
+    tagline: "Leading the Agentic AI Era: Security, Governance & Trust with Mr. Anand Subramanian (Founder, Vecta Compute)",
+    date: "20 Nov 2026",
+    location: "F26, Faculty of Management and Commerce (FMC), RUAS",
+    attendees: "Students & Faculty Delegates",
+    badgeColor: "bg-[#DE3F11]/10 text-[#DE3F11] border-[#DE3F11]/20",
+    logoSvg: "zap",
+    photo: "/events/Catalyst Insight Leadership Talk Series 13.0.webp",
+    gallery: ["/events/Catalyst Insight Leadership Talk Series 13.0.webp"],
+    featured: true,
+    description: "Catalyst 13.0, led by Mr. Anand Subramanian, Founder of Vecta Compute, explored 'Leading the Agentic AI Era: Security, Governance and Trust.' The session opened with original thinking and the difference between a leader and a manager, then introduced AI agents, the security risks of giving them access to data and financial systems, and the guardrails needed to control them.",
+    seriesHighlights: [
+      "Original thinking, independent decision-making and remaining true to oneself as a leader",
+      "Leader versus manager: empathy, responsibility and leading from the front",
+      "How AI agents differ from traditional chatbots, with applications across banking, retail, healthcare and education",
+      "Security policies, permissions and guardrails for AI agents, including multi-agent workflows, hallucinations and goal drift"
+    ],
+    outcomes: [
+      "Leadership Awareness: Students understood the value of independent thinking, empathy and the difference between managing and leading a team.",
+      "Agentic AI & Security Literacy: Students learned what AI agents can do, the risks of giving them access to sensitive systems, and how guardrails control them."
+    ],
+    speakers: [
+      "Mr. Anand Subramanian (Founder, Vecta Compute)"
+    ],
+    editions: []
+  },
 
   // 4. Expert Talks & Case Cracker
   {
