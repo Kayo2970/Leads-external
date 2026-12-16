@@ -37,7 +37,7 @@ const MOBILE_NAV_CARDS: CardNavItem[] = [
       { label: "Bharat Lead Summit 2026", href: "https://www.bharatleadsummit.com/", ariaLabel: "Bharat Lead Summit 2026", isExternal: true },
       { label: "FDP, LDP, MDP & SDP", href: "/programs?category=FDP%20%2F%20MDP%20%2F%20LDP%20%2F%20SDP%20Programmes", ariaLabel: "Capability Programmes" },
       { label: "Vanguard Leadership Retreat", href: "/programs#vanguard-program", ariaLabel: "Vanguard Leadership Retreat" },
-      { label: "Energy Refresher Program", href: "/programs#energy-refresher-program", ariaLabel: "Energy Refresher Program" },
+      { label: "Energy Auditors Refresher Course", href: "/programs#energy-refresher-program", ariaLabel: "Energy Auditors Refresher Course" },
     ],
   },
   {
@@ -429,14 +429,14 @@ export default function Nav() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-sm font-bold text-[#1E0C3D] group-hover:text-[#DE3F11] transition-colors">
-                                Energy Refresher & Wellness Program
+                                Energy Auditors Refresher Course
                               </span>
                               <span className="text-[9px] bg-[#DE3F11]/15 text-[#DE3F11] border border-[#DE3F11]/30 px-2 py-0.5 rounded-md font-extrabold uppercase shrink-0">
-                                Vitality
+                                Refresher
                               </span>
                             </div>
                             <div className="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed truncate">
-                              Executive vitality, cognitive stamina & personal renewal
+                              Ministry of Power & FICCI course for energy auditors
                             </div>
                           </div>
                         </Link>

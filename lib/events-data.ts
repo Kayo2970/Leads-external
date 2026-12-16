@@ -370,6 +370,70 @@ export const EVENTS_DATA: LEADSEvent[] = [
     ],
     editions: []
   },
+  {
+    id: "seva-first-innovation-challenge-2026",
+    placeholderId: 86,
+    name: "SEVA First Innovation Challenge (SFIC) 2026",
+    seriesName: "Outreach Programmes",
+    category: "Outreach",
+    subCategory: "Outreach",
+    tagline: "South Zone launch at IISc: identifying real problems and building solutions in the spirit of Seva",
+    date: "25 Sep 2026",
+    location: "Indian Institute of Science (IISc), Bengaluru",
+    attendees: "LEADS Student Delegates",
+    badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+    logoSvg: "users",
+    photo: "/events/SEVA First Innovation Challenge 2026.webp",
+    gallery: ["/events/SEVA First Innovation Challenge 2026.webp"],
+    featured: false,
+    description: "LEADS Next Gen Centre attended the South Zone launch of the SEVA First Innovation Challenge at IISc, Bengaluru. Chief Guest Shri Pralhad Joshi, Union Minister of Education, urged students to identify the problems faced by common people and develop practical solutions, with mentoring, incubation and adoption pathways for promising ideas.",
+    seriesHighlights: [
+      "Keynote by Shri Pralhad Joshi on problem identification and solution-oriented thinking",
+      "Open to students from schools, ITIs, polytechnics, colleges and universities",
+      "IISc as the South Zone nodal institute for technical evaluation and mentorship",
+      "Innovation guided by the spirit of Seva towards Viksit Bharat 2047"
+    ],
+    outcomes: [
+      "Problem-Solving Mindset: Students were encouraged to identify real problems and develop practical solutions rather than accept them.",
+      "Innovation Pathways: Delegates learned how promising ideas can receive mentoring, incubation and support for real-life adoption."
+    ],
+    speakers: [
+      "Shri Pralhad Joshi (Union Minister of Education)"
+    ],
+    editions: []
+  },
+  {
+    id: "india-taiwan-summit-2026",
+    placeholderId: 87,
+    name: "2026 India–Taiwan Industrial Collaboration Summit",
+    seriesName: "Outreach Programmes",
+    category: "Outreach",
+    subCategory: "Outreach",
+    tagline: "Electronics Manufacturing, Smart Green Technology & Smart Automotive Components",
+    date: "27 Aug 2026",
+    location: "The Lalit Ashok, Bengaluru",
+    attendees: "LEADS Delegates",
+    badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+    logoSvg: "users",
+    photo: "/events/India Taiwan Industrial Collaboration Summit 2026.webp",
+    gallery: ["/events/India Taiwan Industrial Collaboration Summit 2026.webp"],
+    featured: false,
+    description: "LEADS Next Gen Centre attended the 10th India–Taiwan Industrial Collaboration Summit, organised by FICCI in association with the Chinese National Federation of Industries (CNFI) and the Institute for Information Industry (III). Held during the visit of Ms. Cynthia Kiang, Deputy Minister, Ministry of Economic Affairs, Taiwan, it explored trade, investment, technology and manufacturing partnerships.",
+    seriesHighlights: [
+      "Inaugural plenary with government, industry and business representatives from India and Taiwan, including MoU announcements",
+      "Sub-forum on EMS & Electronics Manufacturing, coordinated by ELCINA",
+      "Sub-forum on Smart Green Technology, coordinated by NPC",
+      "Sub-forum on Smart Automotive Components, coordinated by ACMA"
+    ],
+    outcomes: [
+      "Bilateral Engagement: Stronger institutional and business-level engagement between government and industry stakeholders from India and Taiwan.",
+      "Sectoral Opportunities: The sub-forums opened avenues for cooperation in electronics, green technology and automotive components."
+    ],
+    speakers: [
+      "Representatives of CNFI, India Taipei Association, TECC, DPIIT, the Government of Madhya Pradesh and Taiwan's Ministry of Economic Affairs"
+    ],
+    editions: []
+  },
 
   // 3. Catalyst Leadership Talk Series
   {
