@@ -678,7 +678,6 @@ export const EVENTS_DATA: LEADSEvent[] = [
       "Mr. Surjyadeb Goswami (Product Manager – GTM Strategy, IBM)",
       "Dr. Pallabi Mund (Moderator – Centre Head, LEADS Next Gen Centre)"
     ],
-    externalLink: "https://www.instagram.com/p/Dd3SVGIDOog/",
     editions: []
   },
   {
