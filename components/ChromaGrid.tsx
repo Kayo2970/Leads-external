@@ -21,6 +21,7 @@ export interface ChromaGridProps {
   items?: ChromaItem[];
   className?: string;
   columns?: number;
+  cardScale?: number;
   rows?: number;
   radius?: number;
   damping?: number;
@@ -31,6 +32,7 @@ export interface ChromaGridProps {
 export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items,
   className = "",
+  cardScale = 1,
   rows = 2,
   radius = 325,
   damping = 0.45,
@@ -133,6 +135,7 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
         {
           "--r": `${radius}px`,
           "--rows": rows,
+          "--card-scale": cardScale,
         } as React.CSSProperties
       }
       onPointerMove={handleMove}

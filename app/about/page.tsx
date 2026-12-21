@@ -445,6 +445,7 @@ export default function AboutPage() {
                         items={chromaItems}
                         radius={325}
                         columns={partition.columns}
+                        cardScale={partition.id === "student-advisory-council" ? 1.3 : 1}
                         damping={0.45}
                         fadeOut={0.6}
                         ease="power3.out"

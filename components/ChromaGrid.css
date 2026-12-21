@@ -12,6 +12,7 @@
   box-sizing: border-box;
 
   --card-w: clamp(180px, 15vw, 240px);
+  --card-scale: 1;
   --info-h: 10.5em;
   --x: 50%;
   --y: 50%;
@@ -22,9 +23,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  flex: 0 0 var(--card-w);
-  width: var(--card-w);
-  max-width: var(--card-w);
+  flex: 0 0 calc(var(--card-w) * var(--card-scale, 1));
+  width: calc(var(--card-w) * var(--card-scale, 1));
+  max-width: calc(var(--card-w) * var(--card-scale, 1));
   height: auto;
   border-radius: 18px;
   overflow: hidden;
