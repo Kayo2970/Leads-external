@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   Shield,
   Award,
@@ -13,7 +13,6 @@ import {
   CalendarDays,
   UserPlus,
   Landmark,
-  MoveHorizontal,
 } from "lucide-react";
 
 interface OrganogramChartProps {
@@ -21,10 +20,95 @@ interface OrganogramChartProps {
   activeRoleGroup?: string;
 }
 
+const CHART_DESIGN_WIDTH = 1024;
+
 export default function OrganogramChart({
   onSelectRoleGroup,
   activeRoleGroup,
 }: OrganogramChartProps) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const bogBoaRef = useRef<HTMLDivElement>(null);
+
+  const [layout, setLayout] = useState<{
+    scale: number;
+    scaledHeight: number | null;
+    offsetX: number;
+  }>({
+    scale: 1,
+    scaledHeight: null,
+    offsetX: 0,
+  });
+
+  useLayoutEffect(() => {
+    const outerEl = outerRef.current;
+    const canvasEl = canvasRef.current;
+    if (!outerEl || !canvasEl) return;
+
+    let cancelled = false;
+
+    const measure = () => {
+      if (cancelled) return;
+      const outerWidth = outerEl.clientWidth;
+      if (outerWidth <= 0) return;
+
+      const canvasRect = canvasEl.getBoundingClientRect();
+      const appliedScale =
+        canvasEl.offsetWidth > 0 ? canvasRect.width / canvasEl.offsetWidth : 1;
+
+      const naturalCanvasWidth = Math.max(
+        canvasEl.scrollWidth,
+        canvasEl.offsetWidth,
+        CHART_DESIGN_WIDTH
+      );
+      const bogEl = bogBoaRef.current;
+      const bogRightUnscaled = bogEl
+        ? (bogEl.getBoundingClientRect().right - canvasRect.left) /
+          (appliedScale || 1)
+        : 0;
+
+      const effectiveWidth = Math.max(naturalCanvasWidth, bogRightUnscaled);
+      const nextScale = Math.min(1, outerWidth / effectiveWidth);
+      const naturalHeight = Math.max(canvasEl.scrollHeight, canvasEl.offsetHeight);
+      const nextScaledHeight = Math.ceil(naturalHeight * nextScale);
+      const nextOffsetX = Math.max(
+        0,
+        (outerWidth - effectiveWidth * nextScale) / 2
+      );
+
+      setLayout((prev) => {
+        if (
+          Math.abs(prev.scale - nextScale) < 0.001 &&
+          prev.scaledHeight === nextScaledHeight &&
+          Math.abs(prev.offsetX - nextOffsetX) < 0.5
+        ) {
+          return prev;
+        }
+        return {
+          scale: nextScale,
+          scaledHeight: nextScaledHeight,
+          offsetX: nextOffsetX,
+        };
+      });
+    };
+
+    measure();
+
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(outerEl);
+    observer.observe(canvasEl);
+
+    window.addEventListener("resize", measure);
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   return (
     <div className="w-full max-w-7xl 2xl:max-w-[1600px] 3xl:max-w-[2100px] 4xl:max-w-[2600px] mx-auto my-4 sm:my-12 p-3 sm:p-10 3xl:p-16 rounded-2xl sm:rounded-3xl 3xl:rounded-[40px] liquid-glass border border-white/20 shadow-2xl relative overflow-hidden text-white">
       {/* Background Ambient Glows */}
@@ -43,17 +127,26 @@ export default function OrganogramChart({
         <p className="text-xs sm:text-sm 2xl:text-base text-[#E2D9F3] mt-1 sm:mt-2 max-w-2xl mx-auto leading-relaxed px-2">
           Official organizational chart linking University Patronage, Executive Deanship, Operational Heads, and Student Associate Councils.
         </p>
-
-        {/* Mobile Swipe / Scroll Hint */}
-        <div className="md:hidden mt-3 inline-flex items-center gap-1.5 text-[11px] text-white/70 bg-white/10 px-3 py-1 rounded-full border border-white/10 animate-pulse">
-          <MoveHorizontal className="w-3.5 h-3.5 text-amber-300" />
-          <span>Scroll horizontally to view complete chart</span>
-        </div>
       </div>
 
-      {/* Horizontally scrollable canvas so chart layout stays identical on mobile */}
-      <div className="w-full overflow-x-auto pb-4 pt-1 touch-pan-x scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
-        <div className="min-w-[820px] md:min-w-0 w-full relative z-10 flex flex-col items-center px-4">
+      {/* Scaled canvas so the full tree layout fits cleanly on all screen sizes */}
+      <div
+        ref={outerRef}
+        className="w-full overflow-hidden"
+        style={{
+          height: layout.scaledHeight !== null ? `${layout.scaledHeight}px` : undefined,
+        }}
+      >
+        <div
+          ref={canvasRef}
+          style={{
+            width: `${CHART_DESIGN_WIDTH}px`,
+            marginLeft: `${layout.offsetX}px`,
+            transform: `scale(${layout.scale})`,
+            transformOrigin: "top left",
+          }}
+          className="relative z-10 flex flex-col items-center px-4 pt-1 pb-4"
+        >
           {/* Tier 1: Patron (Vice Chancellor) */}
           <div className="w-full max-w-md">
             <button
@@ -88,7 +181,10 @@ export default function OrganogramChart({
                 <div className="w-10 sm:w-16 border-t-2 border-dashed border-blue-400/80" />
 
                 {/* BoG & BoA Box */}
-                <div className="flex gap-3 p-3 rounded-2xl bg-blue-950/60 border border-blue-400/40 backdrop-blur-md shadow-2xl">
+                <div
+                  ref={bogBoaRef}
+                  className="flex gap-3 p-3 rounded-2xl bg-blue-950/60 border border-blue-400/40 backdrop-blur-md shadow-2xl"
+                >
                   {/* BoG */}
                   <div className="p-3 rounded-xl bg-blue-900/40 border border-blue-400/30 text-center min-w-[120px] sm:min-w-[130px]">
                     <Landmark className="w-5 h-5 text-blue-400 mx-auto mb-1" />
@@ -270,11 +366,15 @@ export default function OrganogramChart({
             {/* Vertical stem down from Tier 4 */}
             <div className="w-0.5 h-5 sm:h-6 bg-gradient-to-b from-amber-400 via-rose-400 to-[#DE3F11]" />
 
-            {/* Horizontal crossbar line connecting across all 4 student columns */}
-            <div className="w-[75%] h-0.5 bg-gradient-to-r from-amber-400 via-emerald-400 via-purple-400 to-blue-400" />
-
-            {/* Vertical drop lines touching into each of the 4 Tier 5 Student Council boxes */}
-            <div className="grid w-full grid-cols-4 gap-3 sm:gap-4 px-0">
+            {/* Horizontal crossbar + vertical drop lines inside the same 4-column grid */}
+            <div className="relative grid w-full grid-cols-4 gap-4">
+              <div
+                className="absolute top-0 h-0.5 bg-gradient-to-r from-amber-400 via-emerald-400 via-purple-400 to-blue-400 pointer-events-none"
+                style={{
+                  left: "calc((100% - 3rem) / 8)",
+                  right: "calc((100% - 3rem) / 8)",
+                }}
+              />
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-amber-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-emerald-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-purple-400" /></div>
@@ -283,7 +383,7 @@ export default function OrganogramChart({
           </div>
 
           {/* Tier 5: Councils & Wings (4 Columns on all devices) */}
-          <div className="w-full max-w-5xl grid grid-cols-4 gap-3 sm:gap-4">
+          <div className="w-full max-w-5xl grid grid-cols-4 gap-4">
             {/* Student Advisory Council */}
             <button
               type="button"

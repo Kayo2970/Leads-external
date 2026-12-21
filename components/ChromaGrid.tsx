@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState, useCallback, useMemo } from "react";
 import { gsap } from "gsap";
 import "./ChromaGrid.css";
-import { generateNumberedPlaceholderSvg } from "@/lib/placeholders";
 
 export interface ChromaItem {
   image: string;
@@ -28,6 +27,95 @@ export interface ChromaGridProps {
   fadeOut?: number;
   ease?: string;
 }
+
+interface ChromaCardImageProps {
+  src: string;
+  alt: string;
+}
+
+const ChromaCardImage: React.FC<ChromaCardImageProps> = ({ src, alt }) => {
+  const [loaded, setLoaded] = useState(false);
+  const [retryState, setRetryState] = useState<{ src: string; count: number }>({
+    src,
+    count: 0,
+  });
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const retryCount = retryState.src === src ? retryState.count : 0;
+
+  const clearRetryTimer = useCallback(() => {
+    if (retryTimerRef.current !== null) {
+      clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    clearRetryTimer();
+
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+
+    return () => {
+      clearRetryTimer();
+    };
+  }, [src, clearRetryTimer]);
+
+  const displaySrc = useMemo(() => {
+    if (!src || retryCount === 0) return src;
+    const separator = src.includes("?") ? "&" : "?";
+    return `${src}${separator}retry=${retryCount}`;
+  }, [src, retryCount]);
+
+  const handleLoad = () => {
+    clearRetryTimer();
+    setLoaded(true);
+  };
+
+  const handleError = () => {
+    setLoaded(false);
+    clearRetryTimer();
+    if (!src) return;
+
+    const delay = retryCount === 0 ? 500 : retryCount === 1 ? 1000 : 3000;
+    retryTimerRef.current = setTimeout(() => {
+      retryTimerRef.current = null;
+      setRetryState((prev) => ({
+        src,
+        count: (prev.src === src ? prev.count : 0) + 1,
+      }));
+    }, delay);
+  };
+
+  return (
+    <div className="chroma-img-wrapper">
+      <div className="relative w-full h-full">
+        {!loaded && (
+          <div
+            aria-hidden="true"
+            className="chroma-img-skeleton bg-gradient-to-r from-[#241147] via-[#3d2173] to-[#241147] bg-[length:200%_100%] animate-shimmer"
+          />
+        )}
+        <img
+          ref={imgRef}
+          src={displaySrc}
+          alt={alt}
+          loading="lazy"
+          onLoad={handleLoad}
+          onError={handleError}
+          className={`transition-opacity duration-300 ${
+            loaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      </div>
+    </div>
+  );
+};
 
 export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items,
@@ -141,66 +229,43 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
-      {data.map((c, i) => {
-        const phId = c.placeholderId;
-        const svgFallback = phId
-          ? generateNumberedPlaceholderSvg({
-              id: phId,
-              title: c.title,
-              subtitle: c.subtitle,
-              category: c.handle,
-            })
-          : "";
-
-        return (
-          <article
-            key={i}
-            className="chroma-card"
-            onMouseMove={handleCardMove}
-            onClick={() => handleCardClick(c.url)}
-            style={
-              {
-                "--card-border": c.borderColor || "#DE3F11",
-                "--card-gradient":
-                  c.gradient ||
-                  (i % 2 === 0
-                    ? "linear-gradient(165deg, #361C6A, #180A30)"
-                    : "linear-gradient(165deg, #2A1454, #120726)"),
-                cursor: c.url ? "pointer" : "default",
-              } as React.CSSProperties
-            }
-          >
-            <div className="chroma-img-wrapper">
-              <img
-                src={c.image}
-                alt={c.title}
-                loading="lazy"
-                onError={(e) => {
-                  if (svgFallback) {
-                    (e.target as HTMLImageElement).src = svgFallback;
-                  }
-                }}
-              />
-            </div>
-            <footer className="chroma-info">
-              <h3 className="name" title={c.title}>
-                {c.title || "\u00A0"}
-              </h3>
-              <span className="handle" title={c.handle || undefined}>
-                {c.handle || "\u00A0"}
-              </span>
-              <p
-                className="role"
-                title={
-                  c.subtitle && c.subtitle !== c.handle ? c.subtitle : undefined
-                }
-              >
-                {c.subtitle && c.subtitle !== c.handle ? c.subtitle : "\u00A0"}
-              </p>
-            </footer>
-          </article>
-        );
-      })}
+      {data.map((c, i) => (
+        <article
+          key={i}
+          className="chroma-card"
+          onMouseMove={handleCardMove}
+          onClick={() => handleCardClick(c.url)}
+          style={
+            {
+              "--card-border": c.borderColor || "#DE3F11",
+              "--card-gradient":
+                c.gradient ||
+                (i % 2 === 0
+                  ? "linear-gradient(165deg, #361C6A, #180A30)"
+                  : "linear-gradient(165deg, #2A1454, #120726)"),
+              cursor: c.url ? "pointer" : "default",
+            } as React.CSSProperties
+          }
+        >
+          <ChromaCardImage src={c.image} alt={c.title} />
+          <footer className="chroma-info">
+            <h3 className="name" title={c.title}>
+              {c.title || "\u00A0"}
+            </h3>
+            <span className="handle" title={c.handle || undefined}>
+              {c.handle || "\u00A0"}
+            </span>
+            <p
+              className="role"
+              title={
+                c.subtitle && c.subtitle !== c.handle ? c.subtitle : undefined
+              }
+            >
+              {c.subtitle && c.subtitle !== c.handle ? c.subtitle : "\u00A0"}
+            </p>
+          </footer>
+        </article>
+      ))}
       <div className="chroma-overlay" />
       <div ref={fadeRef} className="chroma-fade" />
     </div>
