@@ -26,9 +26,10 @@ export default function AboutPage() {
     { label: "All Members", value: "All" },
     { label: "Centers Leadership", value: "Centers Leadership" },
     { label: "Governing & Advisory", value: "Governing & Advisory" },
-    { label: "Alumni Student Council", value: "Alumni Student Council" },
+    { label: "Student Advisory Council", value: "Student Advisory Council" },
     { label: "Core Committee", value: "Core Committee" },
     { label: "Trainee Associates", value: "Student Trainee Associates" },
+    { label: "Alumni Student Council", value: "Alumni Student Council" },
   ];
 
   // Partition member categories
@@ -37,6 +38,7 @@ export default function AboutPage() {
   const alumniCouncilMembers = BOARD_MEMBERS_DATA.filter(
     (m) => m.roleGroup === "Alumni Student Council" || m.roleGroup === "Student Core Council"
   );
+  const studentAdvisoryMembers = BOARD_MEMBERS_DATA.filter((m) => m.roleGroup === "Student Advisory Council");
   const coreCommitteeMembers = BOARD_MEMBERS_DATA.filter((m) => m.roleGroup === "Core Committee");
   const traineeAssociateMembers = BOARD_MEMBERS_DATA.filter((m) => m.roleGroup === "Student Trainee Associates");
 
@@ -65,14 +67,14 @@ export default function AboutPage() {
       columns: 5,
     },
     {
-      id: "alumni-student-council",
-      group: "Alumni Student Council" as const,
-      title: "Alumni Student Council",
-      badge: "Alumni Student Council",
-      count: `${alumniCouncilMembers.length} Officers`,
+      id: "student-advisory-council",
+      group: "Student Advisory Council" as const,
+      title: "Student Advisory Council",
+      badge: "Student Advisory Council",
+      count: `${studentAdvisoryMembers.length} Advisors`,
       description:
-        "Alumni student executive leadership spearheading legacy summits, mentorship, public relations, operations, and strategic advisory.",
-      members: alumniCouncilMembers,
+        "Experienced student leaders providing strategic counsel, institutional continuity, and mentorship across committees.",
+      members: studentAdvisoryMembers,
       columns: 5,
     },
     {
@@ -95,6 +97,17 @@ export default function AboutPage() {
       description:
         "Junior associate student trainees developing core non-technical leadership, operational, and project execution capabilities.",
       members: traineeAssociateMembers,
+      columns: 5,
+    },
+    {
+      id: "alumni-student-council",
+      group: "Alumni Student Council" as const,
+      title: "Alumni Student Council",
+      badge: "Alumni Student Council",
+      count: `${alumniCouncilMembers.length} Officers`,
+      description:
+        "Alumni student executive leadership spearheading legacy summits, mentorship, public relations, operations, and strategic advisory.",
+      members: alumniCouncilMembers,
       columns: 5,
     },
   ];

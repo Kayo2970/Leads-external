@@ -270,31 +270,32 @@ export default function OrganogramChart({
             {/* Vertical stem down from Tier 4 */}
             <div className="w-0.5 h-5 sm:h-6 bg-gradient-to-b from-amber-400 via-rose-400 to-[#DE3F11]" />
 
-            {/* Horizontal crossbar line connecting across all 3 student columns */}
-            <div className="w-[68%] sm:w-[66%] md:w-[72%] lg:w-[76%] h-0.5 bg-gradient-to-r from-blue-400 via-emerald-400 to-purple-400" />
+            {/* Horizontal crossbar line connecting across all 4 student columns */}
+            <div className="w-[75%] h-0.5 bg-gradient-to-r from-amber-400 via-emerald-400 via-purple-400 to-blue-400" />
 
-            {/* Vertical drop lines touching into each of the 3 Tier 5 Student Council boxes */}
-            <div className="grid w-full grid-cols-3 gap-4 sm:gap-4 px-0">
-              <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-blue-400" /></div>
+            {/* Vertical drop lines touching into each of the 4 Tier 5 Student Council boxes */}
+            <div className="grid w-full grid-cols-4 gap-3 sm:gap-4 px-0">
+              <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-amber-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-emerald-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-purple-400" /></div>
+              <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-blue-400" /></div>
             </div>
           </div>
 
-          {/* Tier 5: Councils & Wings (3 Columns on all devices) */}
-          <div className="w-full max-w-5xl grid grid-cols-3 gap-4 sm:gap-4">
-            {/* Alumni Student Council */}
+          {/* Tier 5: Councils & Wings (4 Columns on all devices) */}
+          <div className="w-full max-w-5xl grid grid-cols-4 gap-3 sm:gap-4">
+            {/* Student Advisory Council */}
             <button
               type="button"
-              onClick={() => onSelectRoleGroup?.("Alumni Student Council")}
+              onClick={() => onSelectRoleGroup?.("Student Advisory Council")}
               className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl text-center border transition-all duration-300 cursor-pointer flex flex-col items-center justify-center ${
-                activeRoleGroup === "Alumni Student Council"
+                activeRoleGroup === "Student Advisory Council"
                   ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
-                  : "bg-blue-950/40 border-blue-400/30 hover:border-blue-300 shadow-md sm:shadow-lg"
+                  : "bg-amber-950/40 border-amber-400/30 hover:border-amber-300 shadow-md sm:shadow-lg"
               }`}
             >
-              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mx-auto mb-1" />
-              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Alumni Council</div>
+              <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 mx-auto mb-1" />
+              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Student Advisory Council</div>
             </button>
 
             {/* Core Committee */}
@@ -323,6 +324,20 @@ export default function OrganogramChart({
             >
               <UserPlus className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 mx-auto mb-1" />
               <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Trainee Associates</div>
+            </button>
+
+            {/* Alumni Student Council */}
+            <button
+              type="button"
+              onClick={() => onSelectRoleGroup?.("Alumni Student Council")}
+              className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl text-center border transition-all duration-300 cursor-pointer flex flex-col items-center justify-center ${
+                activeRoleGroup === "Alumni Student Council"
+                  ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
+                  : "bg-blue-950/40 border-blue-400/30 hover:border-blue-300 shadow-md sm:shadow-lg"
+              }`}
+            >
+              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mx-auto mb-1" />
+              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Alumni Council</div>
             </button>
           </div>
         </div>

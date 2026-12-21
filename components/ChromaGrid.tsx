@@ -31,7 +31,6 @@ export interface ChromaGridProps {
 export const ChromaGrid: React.FC<ChromaGridProps> = ({
   items,
   className = "",
-  columns = 3,
   rows = 2,
   radius = 325,
   damping = 0.45,
@@ -133,7 +132,6 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
       style={
         {
           "--r": `${radius}px`,
-          "--cols": columns,
           "--rows": rows,
         } as React.CSSProperties
       }
@@ -182,9 +180,20 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
               />
             </div>
             <footer className="chroma-info">
-              <h3 className="name">{c.title}</h3>
-              {c.handle && <span className="handle">{c.handle}</span>}
-              {c.subtitle && c.subtitle !== c.handle && <p className="role">{c.subtitle}</p>}
+              <h3 className="name" title={c.title}>
+                {c.title || "\u00A0"}
+              </h3>
+              <span className="handle" title={c.handle || undefined}>
+                {c.handle || "\u00A0"}
+              </span>
+              <p
+                className="role"
+                title={
+                  c.subtitle && c.subtitle !== c.handle ? c.subtitle : undefined
+                }
+              >
+                {c.subtitle && c.subtitle !== c.handle ? c.subtitle : "\u00A0"}
+              </p>
             </footer>
           </article>
         );
