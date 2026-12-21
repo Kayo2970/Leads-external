@@ -5,6 +5,7 @@ import BorderGlow from "@/components/BorderGlow";
 import ChromaGrid, { ChromaItem } from "./ChromaGrid";
 import OrganogramChart from "@/components/OrganogramChart";
 import AnimatedContent from "@/components/AnimatedContent";
+import ScrollToTop from "@/components/ScrollToTop";
 import {
   LEADERSHIP_MESSAGES,
   BOARD_MEMBERS_DATA,
@@ -487,6 +488,11 @@ export default function AboutPage() {
           </BorderGlow>
         </div>
       </section>
+
+      <ScrollToTop
+        targetId="members-directory-section"
+        label="Back to Leadership, Committees & Advisory Board"
+      />
     </div>
   );
 }
