@@ -9,6 +9,7 @@ export interface ChromaItem {
   title: string;
   subtitle: string;
   handle?: string;
+  campus?: "GG" | "RTC";
   location?: string;
   borderColor?: string;
   gradient?: string;
@@ -229,7 +230,14 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
-      {data.map((c, i) => (
+      {data.map((c, i) => {
+        const handleText = c.handle
+          ? c.campus
+            ? `${c.handle} (${c.campus})`
+            : c.handle
+          : undefined;
+
+        return (
         <article
           key={i}
           className="chroma-card"
@@ -252,8 +260,8 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
             <h3 className="name" title={c.title}>
               {c.title || "\u00A0"}
             </h3>
-            <span className="handle" title={c.handle || undefined}>
-              {c.handle || "\u00A0"}
+            <span className="handle" title={handleText}>
+              {handleText || "\u00A0"}
             </span>
             <p
               className="role"
@@ -265,7 +273,8 @@ export const ChromaGrid: React.FC<ChromaGridProps> = ({
             </p>
           </footer>
         </article>
-      ))}
+        );
+      })}
       <div className="chroma-overlay" />
       <div ref={fadeRef} className="chroma-fade" />
     </div>

@@ -120,6 +120,7 @@ export default function AboutPage() {
       title: m.name,
       subtitle: m.designation,
       handle: m.role,
+      campus: m.campus,
       location: m.affiliation,
       borderColor: idx % 3 === 0 ? "#DE3F11" : idx % 3 === 1 ? "#9C1256" : "#E2D9F3",
       gradient:

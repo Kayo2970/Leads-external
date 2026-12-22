@@ -369,21 +369,35 @@ export default function OrganogramChart({
             {/* Horizontal crossbar + vertical drop lines inside the same 4-column grid */}
             <div className="relative grid w-full grid-cols-4 gap-4">
               <div
-                className="absolute top-0 h-0.5 bg-gradient-to-r from-amber-400 via-emerald-400 via-purple-400 to-blue-400 pointer-events-none"
+                className="absolute top-0 h-0.5 bg-gradient-to-r from-blue-400 via-amber-400 via-emerald-400 to-purple-400 pointer-events-none"
                 style={{
                   left: "calc((100% - 3rem) / 8)",
                   right: "calc((100% - 3rem) / 8)",
                 }}
               />
+              <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-blue-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-amber-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-emerald-400" /></div>
               <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-purple-400" /></div>
-              <div className="flex justify-center"><div className="w-0.5 h-3 sm:h-4 bg-blue-400" /></div>
             </div>
           </div>
 
           {/* Tier 5: Councils & Wings (4 Columns on all devices) */}
           <div className="w-full max-w-5xl grid grid-cols-4 gap-4">
+            {/* Alumni Student Council */}
+            <button
+              type="button"
+              onClick={() => onSelectRoleGroup?.("Alumni Student Council")}
+              className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl text-center border transition-all duration-300 cursor-pointer flex flex-col items-center justify-center ${
+                activeRoleGroup === "Alumni Student Council"
+                  ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
+                  : "bg-blue-950/40 border-blue-400/30 hover:border-blue-300 shadow-md sm:shadow-lg"
+              }`}
+            >
+              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mx-auto mb-1" />
+              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Alumni Council</div>
+            </button>
+
             {/* Student Advisory Council */}
             <button
               type="button"
@@ -424,20 +438,6 @@ export default function OrganogramChart({
             >
               <UserPlus className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 mx-auto mb-1" />
               <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Trainee Associates</div>
-            </button>
-
-            {/* Alumni Student Council */}
-            <button
-              type="button"
-              onClick={() => onSelectRoleGroup?.("Alumni Student Council")}
-              className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl text-center border transition-all duration-300 cursor-pointer flex flex-col items-center justify-center ${
-                activeRoleGroup === "Alumni Student Council"
-                  ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
-                  : "bg-blue-950/40 border-blue-400/30 hover:border-blue-300 shadow-md sm:shadow-lg"
-              }`}
-            >
-              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mx-auto mb-1" />
-              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Alumni Council</div>
             </button>
           </div>
         </div>
