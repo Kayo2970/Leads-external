@@ -273,8 +273,8 @@ export default function OrganogramChart({
           {/* Connector Line -> Functional Heads */}
           <div className="w-0.5 h-7 sm:h-8 bg-gradient-to-b from-purple-400 to-amber-400" />
 
-          {/* Tier 4: Functional Heads & Finance Hierarchy (3 Columns on all devices) */}
-          <div className="w-full max-w-5xl grid grid-cols-3 gap-4 sm:gap-5 items-stretch">
+          {/* Tier 4: Functional Heads & Finance Hierarchy (4 Columns on all devices) */}
+          <div className="w-full max-w-5xl grid grid-cols-4 gap-4 sm:gap-5 items-stretch">
             {/* Column 1: Unified Finance Department Block (Stacked vertically) */}
             <div className="flex flex-col gap-2 p-3 sm:p-4 rounded-2xl sm:rounded-3xl bg-amber-950/20 border border-amber-500/30 shadow-lg">
               <div className="text-center text-[16px] sm:text-[18px] font-black text-amber-400 uppercase tracking-widest">
@@ -358,6 +358,22 @@ export default function OrganogramChart({
               <div className="text-[17px] sm:text-[19px] text-rose-300 font-bold mt-0.5">Dr. Kiran Kumar B.M.</div>
               <div className="text-[15px] sm:text-[18px] text-rose-200/90 font-medium leading-tight">Assoc. Professor, FET</div>
               <div className="text-[15px] sm:text-[17px] text-rose-300/90 font-semibold mt-0.5">Head - IIC, RUAS</div>
+            </button>
+
+            {/* Column 4: Head, Events (GG Campus) */}
+            <button
+              type="button"
+              onClick={() => onSelectRoleGroup?.("Centers Leadership")}
+              className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl text-center border transition-all duration-300 flex flex-col items-center justify-center cursor-pointer h-full ${
+                activeRoleGroup === "Centers Leadership"
+                  ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
+                  : "bg-rose-950/40 border-rose-400/40 hover:border-rose-300 shadow-lg"
+              }`}
+            >
+              <CalendarDays className="w-5 h-5 sm:w-6 sm:h-6 text-rose-400 mb-1" />
+              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Head, Events (GG Campus)</div>
+              <div className="text-[17px] sm:text-[19px] text-rose-300 font-bold mt-0.5">Dr. Sahiba Sharma</div>
+              <div className="text-[15px] sm:text-[18px] text-rose-200/90 font-medium leading-tight">Sr. Asst. Professor, FMC</div>
             </button>
           </div>
 
