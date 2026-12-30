@@ -343,7 +343,23 @@ export default function OrganogramChart({
               </div>
             </button>
 
-            {/* Column 3: Head Events RTC */}
+            {/* Column 3: Head, Events (GG Campus) */}
+            <button
+              type="button"
+              onClick={() => onSelectRoleGroup?.("Centers Leadership")}
+              className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl text-center border transition-all duration-300 flex flex-col items-center justify-center cursor-pointer h-full ${
+                activeRoleGroup === "Centers Leadership"
+                  ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
+                  : "bg-rose-950/40 border-rose-400/40 hover:border-rose-300 shadow-lg"
+              }`}
+            >
+              <CalendarDays className="w-5 h-5 sm:w-6 sm:h-6 text-rose-400 mb-1" />
+              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Head, Events (GG Campus)</div>
+              <div className="text-[17px] sm:text-[19px] text-rose-300 font-bold mt-0.5">Dr. Sahiba Sharma</div>
+              <div className="text-[15px] sm:text-[18px] text-rose-200/90 font-medium leading-tight">Sr. Asst. Professor, FMC</div>
+            </button>
+
+            {/* Column 4: Head Events RTC */}
             <button
               type="button"
               onClick={() => onSelectRoleGroup?.("Centers Leadership")}
@@ -358,22 +374,6 @@ export default function OrganogramChart({
               <div className="text-[17px] sm:text-[19px] text-rose-300 font-bold mt-0.5">Dr. Kiran Kumar B.M.</div>
               <div className="text-[15px] sm:text-[18px] text-rose-200/90 font-medium leading-tight">Assoc. Professor, FET</div>
               <div className="text-[15px] sm:text-[17px] text-rose-300/90 font-semibold mt-0.5">Head - IIC, RUAS</div>
-            </button>
-
-            {/* Column 4: Head, Events (GG Campus) */}
-            <button
-              type="button"
-              onClick={() => onSelectRoleGroup?.("Centers Leadership")}
-              className={`p-4 sm:p-5 rounded-2xl sm:rounded-3xl text-center border transition-all duration-300 flex flex-col items-center justify-center cursor-pointer h-full ${
-                activeRoleGroup === "Centers Leadership"
-                  ? "bg-gradient-to-b from-[#9C1256]/80 to-[#DE3F11]/80 border-white shadow-xl scale-105"
-                  : "bg-rose-950/40 border-rose-400/40 hover:border-rose-300 shadow-lg"
-              }`}
-            >
-              <CalendarDays className="w-5 h-5 sm:w-6 sm:h-6 text-rose-400 mb-1" />
-              <div className="text-[18px] sm:text-[21px] font-extrabold text-white leading-tight">Head, Events (GG Campus)</div>
-              <div className="text-[17px] sm:text-[19px] text-rose-300 font-bold mt-0.5">Dr. Sahiba Sharma</div>
-              <div className="text-[15px] sm:text-[18px] text-rose-200/90 font-medium leading-tight">Sr. Asst. Professor, FMC</div>
             </button>
           </div>
 
